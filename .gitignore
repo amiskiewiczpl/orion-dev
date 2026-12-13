@@ -7,6 +7,8 @@ __pycache__/
 /static_collected/
 **/media/
 **/static_collected/
+!site-preview/media/
+!site-preview/media/**
 .ruff_cache/
 .pytest_cache/
 .coverage
