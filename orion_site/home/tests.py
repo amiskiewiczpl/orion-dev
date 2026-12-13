@@ -25,6 +25,8 @@ class DemoFoundationTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "<h1>Sport, kt\u00f3ry nas \u0142\u0105czy.</h1>", html=True)
+        self.assertNotContains(response, "Gramy razem.")
+        self.assertNotContains(response, "Jesteśmy Orion.")
         self.assertNotContains(response, "płatno")
         self.assertContains(
             response,
@@ -47,6 +49,7 @@ class DemoFoundationTests(TestCase):
         self.assertContains(response, "format-webp.webp")
         self.assertContains(response, "Do potwierdzenia")
         self.assertContains(response, "Aktualne dni, godziny i miejsce treningów czekają")
+        self.assertNotContains(response, "section-hero__caption")
 
     def test_admin_requires_authentication(self):
         response = self.client.get("/admin/")
@@ -137,7 +140,7 @@ class StaticPreviewTests(TestCase):
                 home_html,
             )
             self.assertIn(
-                'href="/orion-dev/site-preview/static/css/orion_site.css?v=20261213"',
+                'href="/orion-dev/site-preview/static/css/orion_site.css?v=20261213.1"',
                 home_html,
             )
             self.assertNotIn('href="/#sekcje"', home_html)
