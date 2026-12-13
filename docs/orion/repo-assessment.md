@@ -92,7 +92,7 @@ Wymaga to uprzedniego utworzenia plików D01, działającego CPythona 3.13, loka
 |---|---|
 | **D00 — ocena** | Ten raport: stan repo, decyzja stosu, układ, ryzyka, zależności i kolejne etapy. Nie zmienia aplikacji ani środowiska produkcyjnego. |
 | **D01 — fundament** | Powtarzalny lokalny start aplikacji i PostgreSQL, logowanie do admina bez domyślnych haseł, migracje, sprawdzenie health, idempotentny seed wyłącznie z danymi fikcyjnymi, testy oraz instrukcja startu. |
-| **D02 — kierunek wizualny** | Zatwierdzone tokeny marki, nagłówek/stopka, strona główna i jedna strona sekcji na desktopie i telefonie; zaakceptowane materiały albo jawne placeholdery. Przegląd przy 390 i 1440 px przed rozszerzeniem stylu. |
+| **D02 — kierunek wizualny** | Strona główna i jedna strona sekcji na desktopie i telefonie; responsywność, dostępność, zatwierdzone materiały oraz akceptacja właściciela dla hierarchii, gęstości kart i języka wizualnego przed D03. |
 | **D03 — strony publiczne** | Działające strony sportów i wspólnego grafiku, aktualności, sukcesów/drużyn, klub/dołączenie, partnerzy, kontakt oraz placeholder turniejów; kluczowe ścieżki PL/EN bez mylącego fallbacku. Zapisy pozostają nieaktywne. |
 | **D04 — CMS/admin** | CRUD i publikacja treści, dashboard z rzeczywistymi licznikami, role i uprawnienia zakresowe, szkice wydarzeń; publikacja zmienia widok publiczny, a formularze zapisów pozostają wyłączone. |
 | **D05 — QA demo** | Testy end-to-end, prywatność szkiców, odmowa dostępu poza zakresem, sprawdzenie linków, responsywności 390/768/1440, klawiatury, kontrastu i dostępności; raport rzeczywistych komend i ograniczeń. |
@@ -142,7 +142,8 @@ Zgodnie ze stanem D00 następnym krokiem było `prompts/01-foundation.md`. Zreal
 - Kontrole D02 przechodzą: seed demo, `makemigrations --check --dry-run`, `manage.py check`, 10 testów aplikacji `home` i `ruff check .`. W przeglądarce lokalne grafiki WebP ładują się prawidłowo. Docker Desktop nadal nie działa, więc PostgreSQL nie był weryfikowany.
 - Dodano `export_static_preview`: eksportuje tylko opublikowane/publiczne strony Wagtail, przepisuje linki pod `/orion-dev/site-preview/` i kopiuje wymagane zasoby. Test sprawdza adresy, obrazy i brak dostępu do CMS-a w podglądzie. CI buduje również taki eksport.
 - Statyczny podgląd opublikowano na [GitHub Pages](https://amiskiewiczpl.github.io/orion-dev/site-preview/); sprawdzono publicznie stronę główną, podstronę siatkówki, CSS, obrazy i zachowanie menu w przeglądarce przy szerokościach 390, 768 i 1440 px. CI dla commita `ecc66fe` zakończyło się sukcesem.
+- Właściciel nie zaakceptował jeszcze kierunku wizualnego: obecne kafelkowanie i tęczowe akcenty są ocenione jako zbyt słabe i mało nowoczesne. D02 wymaga poprawki przed D03: ograniczyć wrażenie siatki kart, zastosować dopracowane, półprzezroczyste „szklane” warstwy inspirowane iOS, zachować paletę Oriona, a tęczę wykorzystać oszczędniej i celowo. Sprawdzić kontrast, czytelność i widoki mobilne.
 - Rejestr zasobów w `docs/orion/assets.md` opisuje źródła i alty. Użytkownik potwierdził zgodę na publiczne pokazanie zdjęć w demo; nie weryfikowano odrębnych licencji ani zgód osób na zdjęciach, przed szerszym wykorzystaniem produkcyjnym trzeba potwierdzić ich zakres.
 - Udostępniany podgląd pozostaje statyczny i bez CMS-a. Nie zmieniano WordPressa, DNS ani produkcji.
 
-**Rekomendowany następny krok:** przejrzeć publiczny podgląd i zaakceptować kierunek wizualny; następnie rozpocząć D03 — pozostałe publiczne strony. Nie wdrażać do produkcji bez osobnej decyzji.
+**Rekomendowany następny krok:** dopracować wizualnie D02 i ponownie opublikować podgląd. Nie rozpoczynać D03, dopóki właściciel nie zaakceptuje nowego kierunku. Nie wdrażać do produkcji bez osobnej decyzji.
