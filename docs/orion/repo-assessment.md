@@ -28,7 +28,9 @@ Repozytorium nie zawiera jeszcze aplikacji. To świeży, niezatwierdzony szkiele
 
 Dokumentacja określa demo D0 jako publiczną, responsywną stronę PL/EN z prawdziwym CMS-em i panelem administracyjnym. Zakres treści obejmuje sekcje sportowe, wspólny grafik, aktualności, osiągnięcia i drużyny, klub/dołączenie, partnerów oraz strony turniejów w uczciwym stanie informacyjnym.
 
-Demo nie może przyjmować zgłoszeń, zbierać danych zawodników/członków, przetwarzać płatności, wysyłać prawdziwych maili ani ujawniać prywatnych danych. Szkice i podglądy pozostają niedostępne publicznie; uprawnienia muszą być sprawdzane po stronie serwera i obejmować zakres sekcji/treści. Nie wolno publikować niezweryfikowanych terminów, kosztów, danych kontaktowych, partnerów ani osiągnięć jako aktualnych faktów.
+W D0 nie ma aktywnych zapisów ani zbierania danych zawodników/członków; wysyłka prawdziwych maili jest wyłączona, a szkice i podglądy pozostają niedostępne publicznie. Zapisy turniejowe są planowane na późniejszą fazę z kontrolą uprawnień, prywatności i retencji. Obsługa płatności — online ani ręczna — jest poza zakresem projektu na stałe. Nie wolno publikować niezweryfikowanych terminów, kosztów, danych kontaktowych, partnerów ani osiągnięć jako aktualnych faktów.
+
+Decyzja właściciela projektu z 2026-12-13 zastępuje wcześniejsze wzmianki o funkcjach płatniczych w dostarczonym pakiecie wymagań; przyszłe zapisy dotyczą wyłącznie zgłoszeń turniejowych, bez pobierania ani rozliczania płatności przez serwis.
 
 Wymagany kierunek wizualny to sportowa redakcja, fotografie i treści zatwierdzone przez klub, zachowanie oficjalnego logo, niebiesko-białej identyfikacji i oszczędnych tęczowych akcentów. Kolory należy zmierzyć z zatwierdzonych materiałów i przetestować pod kątem kontrastu; nie deklarować palety na podstawie samego podglądu JPEG. Cel dostępności: WCAG 2.2 AA.
 
@@ -36,7 +38,7 @@ Wymagany kierunek wizualny to sportowa redakcja, fotografie i treści zatwierdzo
 
 - **Aplikacja:** Django z Wagtail jako podstawowym CMS-em i panelem redakcyjnym; strony renderowane po stronie serwera. JavaScript ograniczyć do potrzeb interakcji. Nie wprowadzać SPA, mikroserwisów ani publicznego API bez uzasadnionej potrzeby.
 - **Dane:** PostgreSQL także w lokalnym i testowym przepływie, aby testy odpowiadały docelowemu zachowaniu bazy. Wszystkie terminy świadome strefy czasowej; prezentacja czasu w `Europe/Warsaw`.
-- **Moduły domenowe:** `core` (konfiguracja strony, nawigacja, SEO), `sports` (sekcje, zespoły i jeden źródłowy grafik), `news`, `achievements`, `events` (na D0 tylko publiczne strony/szkice, bez rejestracji), `accounts` (role i zakresy uprawnień). Model członków, zawodników, zgłoszeń i płatności pozostaje poza D0.
+- **Moduły domenowe:** `core` (konfiguracja strony, nawigacja, SEO), `sports` (sekcje, zespoły i jeden źródłowy grafik), `news`, `achievements`, `events` (na D0 strony i szkice; zapisy dopiero w późniejszej fazie), `accounts` (role i zakresy uprawnień). Moduły osób/zawodników oraz zapisów nie wchodzą do D0. System płatności nie będzie rozwijany.
 - **Redakcja:** wersjonowane/draftowe treści; tylko opublikowane rekordy mogą zasilać publiczne widoki, wyszukiwarkę i mapę strony. Wspólne fakty strukturalne, np. termin treningu, nie mogą być ręcznie dublowane między stronami.
 - **Uprawnienia:** grupy i jawne przypisania zakresu do sekcji/treści; domyślna odmowa. Testować listy, szczegóły, edycję, POST i podgląd szkicu, a nie tylko ukrycie elementu menu.
 - **Zasoby:** publiczne zatwierdzone media oddzielić od przyszłych plików prywatnych; walidować typ/rozmiar uploadu. Nie pobierać masowo mediów z WordPressa.
@@ -67,7 +69,7 @@ Nazwy aplikacji i rozdzielenie katalogów należy ostatecznie dopasować do gene
 ## Zależności i lokalne uruchamianie
 
 **Zależności obecne:** brak.
-**Zależności proponowane:** przypięte wersje Django 5.2 LTS i Wagtail 7.4 LTS, sterownik PostgreSQL zgodny z wybraną konfiguracją, oraz minimalne narzędzia testowe/lintujące wybrane w D01. Nie dodawać frameworka JS, narzędzi analitycznych, wysyłki maili ani integracji płatniczych na potrzeby demo.
+**Zależności proponowane:** przypięte wersje Django 5.2 LTS i Wagtail 7.4 LTS, sterownik PostgreSQL zgodny z wybraną konfiguracją, oraz minimalne narzędzia testowe/lintujące wybrane w D01. Nie dodawać frameworka JS, narzędzi analitycznych ani wysyłki maili na potrzeby demo. Żadna faza nie dodaje obsługi płatności.
 
 Po przygotowaniu aplikacji w D01, przewidywany lokalny przepływ Windows PowerShell:
 
@@ -91,12 +93,13 @@ Wymaga to uprzedniego utworzenia plików D01, działającego CPythona 3.13, loka
 | **D00 — ocena** | Ten raport: stan repo, decyzja stosu, układ, ryzyka, zależności i kolejne etapy. Nie zmienia aplikacji ani środowiska produkcyjnego. |
 | **D01 — fundament** | Powtarzalny lokalny start aplikacji i PostgreSQL, logowanie do admina bez domyślnych haseł, migracje, sprawdzenie health, idempotentny seed wyłącznie z danymi fikcyjnymi, testy oraz instrukcja startu. |
 | **D02 — kierunek wizualny** | Zatwierdzone tokeny marki, nagłówek/stopka, strona główna i jedna strona sekcji na desktopie i telefonie; zaakceptowane materiały albo jawne placeholdery. Przegląd przy 390 i 1440 px przed rozszerzeniem stylu. |
-| **D03 — strony publiczne** | Działające strony sportów i wspólnego grafiku, aktualności, sukcesów/drużyn, klub/dołączenie, partnerzy, kontakt oraz placeholder turniejów; kluczowe ścieżki PL/EN bez mylącego fallbacku. |
+| **D03 — strony publiczne** | Działające strony sportów i wspólnego grafiku, aktualności, sukcesów/drużyn, klub/dołączenie, partnerzy, kontakt oraz placeholder turniejów; kluczowe ścieżki PL/EN bez mylącego fallbacku. Zapisy pozostają nieaktywne. |
 | **D04 — CMS/admin** | CRUD i publikacja treści, dashboard z rzeczywistymi licznikami, role i uprawnienia zakresowe, szkice wydarzeń; publikacja zmienia widok publiczny, a formularze zapisów pozostają wyłączone. |
 | **D05 — QA demo** | Testy end-to-end, prywatność szkiców, odmowa dostępu poza zakresem, sprawdzenie linków, responsywności 390/768/1440, klawiatury, kontrastu i dostępności; raport rzeczywistych komend i ograniczeń. |
-| **D06 — niezależny przegląd i akceptacja** | Usunięcie istotnych usterek, notatki wydania, prywatne demo lub lokalny walkthrough i formalna akceptacja D0. Produkcja i rejestracje nie wynikają automatycznie z tej zgody. |
+| **D06 — niezależny przegląd i akceptacja** | Usunięcie istotnych usterek, notatki wydania, demo lub walkthrough i formalna akceptacja D0. |
+| **D07 — zapisy turniejowe** | Osobny etap po akceptacji D0: zatwierdzone zasady turnieju, formularze i minimalny zakres danych, limity/miejsca, lista oczekujących, role organizatorów, ochrona i retencja danych oraz testy. Bez obsługi płatności. |
 
-Warunki blokujące odbiór D0 obejmują krytyczne problemy bezpieczeństwa lub funkcjonalności, wyciek szkiców/prywatnych danych, działające publiczne zapisy albo brak powtarzalnego uruchomienia. Cele użytkowe to m.in. odnalezienie pierwszego treningu w teście w mniej niż 60 sekund i publikacja aktualności przez osobę nietechniczną w mniej niż 5 minut.
+Warunki blokujące odbiór D0 obejmują krytyczne problemy bezpieczeństwa lub funkcjonalności, wyciek szkiców/prywatnych danych, przypadkowo aktywne formularze zapisów albo brak powtarzalnego uruchomienia. Cele użytkowe to m.in. odnalezienie pierwszego treningu w teście w mniej niż 60 sekund i publikacja aktualności przez osobę nietechniczną w mniej niż 5 minut.
 
 ## Założenia, ryzyka i blokery
 
@@ -123,7 +126,7 @@ Zgodnie ze stanem D00 następnym krokiem było `prompts/01-foundation.md`. Zreal
 
 - Utworzono fundament Wagtail/Django w `orion_site/`; użyto Python 3.13.12, Django 5.2.20 i Wagtail 7.4.5. Zgodność rodzin wersji potwierdzają [uwagi wydania Django 5.2](https://docs.djangoproject.com/en/5.2/releases/5.2/) i [tabela zgodności Wagtail 7.4](https://docs.wagtail.org/en/v7.4/releases/upgrading.html#compatible-django-python-versions); rozstrzygnięte dokładne wersje zapisano w `uv.lock`.
 - Dodano lokalne SQLite, opcjonalny Compose/PostgreSQL, przykład konfiguracji bez sekretów, logowanie redakcyjne Wagtail, stronę startową CMS, healthcheck bazy i idempotentne fikcyjne seedowanie dostępne tylko przy `DJANGO_DEBUG=true`.
-- Publiczny serwis jest tylko do odczytu, odpowiedzi otrzymują `X-Robots-Tag: noindex, nofollow`, a poczta jest wyłączona. Nie dodano formularzy, zapisów, płatności ani danych zawodników.
+- Publiczny serwis jest tylko do odczytu, odpowiedzi otrzymują `X-Robots-Tag: noindex, nofollow`, a poczta jest wyłączona. W D01 nie dodano formularzy ani zapisów i nie przechowuje się danych zawodników; płatności pozostają poza zakresem na stałe.
 - Kontrole zakończone powodzeniem: `uv sync --locked`, `manage.py check`, `makemigrations --check --dry-run`, 8 testów aplikacji i `ruff check .`; seed uruchomiono dwukrotnie. Smoke test HTTP potwierdził stronę i healthcheck `200`, przekierowanie niezalogowanego panelu do logowania `302` oraz odmowę publicznego `POST` `405`.
 - `docker compose config --quiet` przechodzi, ale nie wykonano migracji/testów na PostgreSQL, ponieważ Docker Desktop daemon nie działa. Nie utworzono konta administratora, nie uruchomiono usług produkcyjnych ani nie zmieniono WordPressa/DNS.
 
@@ -132,7 +135,7 @@ Zgodnie ze stanem D00 następnym krokiem było `prompts/01-foundation.md`. Zreal
 ## Aneks — wynik D02
 
 - Zbudowano responsywną stronę główną, indeks sportów i podstronę siatkówki w Wagtail; edytowalne treści i grafika pochodzą ze stron CMS, a seed pozostaje idempotentny.
-- Dodano wspólny nagłówek i stopkę, menu desktopowe i mobilne, sekcje sportowe, neutralną informację o niepotwierdzonym grafiku, wyróżnione osiągnięcie oraz zapowiedź turniejów. Nie uruchomiono rejestracji, płatności, formularzy ani członkostw.
+- Dodano wspólny nagłówek i stopkę, menu desktopowe i mobilne, sekcje sportowe, neutralną informację o niepotwierdzonym grafiku, wyróżnione osiągnięcie oraz zapowiedź turniejów. W D02 nie uruchomiono zapisów, formularzy ani członkostw; system płatności nie jest planowany.
 - Dostarczone logo JPEG pozostawiono bez zmian; strona używa odrębnego PNG do prezentacji na niebieskim tle. Zdjęcia z aktualnych stron klubu są lokalnymi zasobami demo, a ich wersje wyświetlane na stronie są generowane do WebP (`quality=84`).
 - Bazowy niebieski `#0047b5` odczytano z CSS aktualnej strony, a granat i tęczowe akcenty zastosowano oszczędnie. To dopasowanie do istniejącej witryny, nie formalnie zatwierdzona księga identyfikacji.
 - Przegląd przeglądarkowy potwierdził stronę główną i siatkówkę oraz brak poziomego przewijania przy szerokości 390, 768 i 1440 px; na telefonie menu można rozwinąć, a na desktopie nawigacja jest widoczna. W trakcie kontroli poprawiono błąd ukrywający menu desktopowe.

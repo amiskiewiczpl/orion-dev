@@ -1,6 +1,6 @@
 # Orion Poznań 2.0
 
-Fundament aplikacji publicznej strony klubu i systemu redakcyjnego. To lokalne demo: nie przyjmuje zapisów turniejowych, danych uczestników ani płatności i nie wysyła poczty.
+Fundament aplikacji publicznej strony klubu i systemu redakcyjnego. W obecnym demo zapisy turniejowe nie są jeszcze aktywne, nie zbieramy danych uczestników i nie wysyłamy poczty. Zapisy będą rozwijane w późniejszym etapie.
 
 ## Wymagania
 
@@ -42,7 +42,7 @@ GitHub Pages nie uruchamia Django ani panelu Wagtail. Katalog `site-preview/` za
 
 `https://amiskiewiczpl.github.io/orion-dev/site-preview/`
 
-Podgląd jest tylko do odczytu: nie zawiera CMS-a, bazy danych, zapisów ani płatności. Po opublikowaniu zmian w lokalnym CMS-ie odśwież eksport:
+Podgląd jest tylko do odczytu: nie zawiera CMS-a, bazy danych ani aktywnych formularzy zapisów. Po opublikowaniu zmian w lokalnym CMS-ie odśwież eksport:
 
 ```powershell
 uv run --env-file .env python orion_site/manage.py export_static_preview

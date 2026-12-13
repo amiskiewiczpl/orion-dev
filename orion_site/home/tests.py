@@ -25,6 +25,11 @@ class DemoFoundationTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "<h1>Sport, kt\u00f3ry nas \u0142\u0105czy.</h1>", html=True)
+        self.assertNotContains(response, "płatno")
+        self.assertContains(
+            response,
+            "Informacje o turniejach i zapisach pojawią się tutaj",
+        )
         self.assertContains(
             response,
             '<nav class="primary-nav primary-nav--desktop" aria-label="Nawigacja główna">',
