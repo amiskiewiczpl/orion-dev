@@ -23,5 +23,8 @@ jobs:
       - run: uv sync --locked
       - run: uv run python orion_site/manage.py check
       - run: uv run python orion_site/manage.py makemigrations --check --dry-run
+      - run: uv run python orion_site/manage.py migrate --noinput
+      - run: uv run python orion_site/manage.py seed_demo
+      - run: uv run python orion_site/manage.py export_static_preview --output-dir site-preview-ci
       - run: uv run python orion_site/manage.py test home
       - run: uv run ruff check .

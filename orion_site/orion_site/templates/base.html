@@ -4,22 +4,75 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0647b5">
+        <meta name="robots" content="noindex, nofollow">
         <title>{% block title %}{{ page.title }} | Orion Poznań{% endblock %}</title>
         {% if page.search_description %}
             <meta name="description" content="{{ page.search_description }}">
         {% endif %}
+        <link rel="icon" href="{% static 'home/images/orion-logo.png' %}" type="image/png">
         <link rel="stylesheet" href="{% static 'css/orion_site.css' %}">
     </head>
-    <body>
+    <body class="{% block body_class %}{% endblock %}">
         <a class="skip-link" href="#main-content">Przejdź do treści</a>
+        <div class="demo-ribbon">
+            <span>Orion Poznań 2.0</span>
+            <span>Wersja demonstracyjna · bez zapisów i płatności</span>
+        </div>
         <header class="site-header">
-            <a href="/">Orion Poznań</a>
+            <div class="site-header__inner">
+                <a class="brand" href="/" aria-label="Orion Poznań — strona główna">
+                    <img
+                        src="{% static 'home/images/orion-logo.png' %}"
+                        alt=""
+                        width="152"
+                        height="120"
+                    >
+                </a>
+                <nav class="primary-nav primary-nav--desktop" aria-label="Nawigacja główna">
+                    <a href="/#sekcje">Sport</a>
+                    <a href="/#grafik">Grafik</a>
+                    <a href="/#turnieje">Turnieje</a>
+                    <a href="/#klub">Klub</a>
+                    <div class="language-switch" aria-label="Język strony">
+                        <span aria-current="page" lang="pl">PL</span>
+                        <span class="language-switch__pending" lang="en" aria-disabled="true">EN</span>
+                    </div>
+                    <a class="button button--nav" href="/#dolacz">Dołącz do nas <span aria-hidden="true">↗</span></a>
+                </nav>
+                <details class="nav-menu">
+                    <summary>
+                        <span class="menu-icon" aria-hidden="true"></span>
+                        <span class="menu-label">Menu</span>
+                    </summary>
+                    <nav class="primary-nav primary-nav--mobile" aria-label="Nawigacja główna">
+                        <a href="/#sekcje">Sport</a>
+                        <a href="/#grafik">Grafik</a>
+                        <a href="/#turnieje">Turnieje</a>
+                        <a href="/#klub">Klub</a>
+                        <div class="language-switch" aria-label="Język strony">
+                            <span aria-current="page" lang="pl">PL</span>
+                            <span class="language-switch__pending" lang="en" aria-disabled="true">EN</span>
+                        </div>
+                        <a class="button button--nav" href="/#dolacz">Dołącz do nas <span aria-hidden="true">↗</span></a>
+                    </nav>
+                </details>
+            </div>
         </header>
         <main id="main-content">
             {% block content %}{% endblock %}
         </main>
         <footer class="site-footer">
-            <p>Wersja demonstracyjna — bez zapisów, płatności i danych uczestników.</p>
+            <div class="site-footer__inner">
+                <a class="footer-brand" href="/" aria-label="Orion Poznań — strona główna">
+                    <img src="{% static 'home/images/orion-logo.png' %}" alt="" width="126" height="100">
+                </a>
+                <p>Sport, który nas łączy.<br><span>Orion Poznań · wersja demonstracyjna</span></p>
+                <a href="https://orionpoznan.pl/kontakt/" target="_blank" rel="noopener noreferrer">
+                    Kontakt <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+            <div class="site-footer__rule" aria-hidden="true"></div>
         </footer>
         {% wagtailuserbar %}
     </body>

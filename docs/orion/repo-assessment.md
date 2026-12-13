@@ -127,4 +127,18 @@ Zgodnie ze stanem D00 następnym krokiem było `prompts/01-foundation.md`. Zreal
 - Kontrole zakończone powodzeniem: `uv sync --locked`, `manage.py check`, `makemigrations --check --dry-run`, 8 testów aplikacji i `ruff check .`; seed uruchomiono dwukrotnie. Smoke test HTTP potwierdził stronę i healthcheck `200`, przekierowanie niezalogowanego panelu do logowania `302` oraz odmowę publicznego `POST` `405`.
 - `docker compose config --quiet` przechodzi, ale nie wykonano migracji/testów na PostgreSQL, ponieważ Docker Desktop daemon nie działa. Nie utworzono konta administratora, nie uruchomiono usług produkcyjnych ani nie zmieniono WordPressa/DNS.
 
-**Rekomendowany następny krok:** D02 — kierunek wizualny. Najpierw zatwierdzić warianty logo, materiały i kolory, a następnie przygotować stronę główną i jedną stronę sekcji do przeglądu na telefonie i desktopie. Nie kontynuować dalej niż bramka wizualna bez akceptacji kierunku.
+**Rekomendowany następny krok po D01:** D02 — kierunek wizualny. Wynik etapu opisuje poniższy aneks.
+
+## Aneks — wynik D02
+
+- Zbudowano responsywną stronę główną, indeks sportów i podstronę siatkówki w Wagtail; edytowalne treści i grafika pochodzą ze stron CMS, a seed pozostaje idempotentny.
+- Dodano wspólny nagłówek i stopkę, menu desktopowe i mobilne, sekcje sportowe, neutralną informację o niepotwierdzonym grafiku, wyróżnione osiągnięcie oraz zapowiedź turniejów. Nie uruchomiono rejestracji, płatności, formularzy ani członkostw.
+- Dostarczone logo JPEG pozostawiono bez zmian; strona używa odrębnego PNG do prezentacji na niebieskim tle. Zdjęcia z aktualnych stron klubu są lokalnymi zasobami demo, a ich wersje wyświetlane na stronie są generowane do WebP (`quality=84`).
+- Bazowy niebieski `#0047b5` odczytano z CSS aktualnej strony, a granat i tęczowe akcenty zastosowano oszczędnie. To dopasowanie do istniejącej witryny, nie formalnie zatwierdzona księga identyfikacji.
+- Przegląd przeglądarkowy potwierdził stronę główną i siatkówkę oraz brak poziomego przewijania przy szerokości 390, 768 i 1440 px; na telefonie menu można rozwinąć, a na desktopie nawigacja jest widoczna. W trakcie kontroli poprawiono błąd ukrywający menu desktopowe.
+- Kontrole D02 przechodzą: seed demo, `makemigrations --check --dry-run`, `manage.py check`, 10 testów aplikacji `home` i `ruff check .`. W przeglądarce lokalne grafiki WebP ładują się prawidłowo. Docker Desktop nadal nie działa, więc PostgreSQL nie był weryfikowany.
+- Dodano `export_static_preview`: eksportuje tylko opublikowane/publiczne strony Wagtail, przepisuje linki pod `/orion-dev/site-preview/` i kopiuje wymagane zasoby. Test sprawdza adresy, obrazy i brak dostępu do CMS-a w podglądzie. CI buduje również taki eksport.
+- Rejestr zasobów w `docs/orion/assets.md` opisuje źródła i alty. Użytkownik potwierdził zgodę na publiczne pokazanie zdjęć w demo; nie weryfikowano odrębnych licencji ani zgód osób na zdjęciach, przed szerszym wykorzystaniem produkcyjnym trzeba potwierdzić ich zakres.
+- Udostępniany podgląd pozostaje statyczny i bez CMS-a. Nie zmieniano WordPressa, DNS ani produkcji.
+
+**Rekomendowany następny krok:** opublikować katalog `site-preview/` na GitHub Pages i udostępnić link do przeglądu. Po akceptacji kierunku wizualnego rozpocząć D03 — pozostałe publiczne strony. Nie wdrażać do produkcji bez osobnej decyzji.

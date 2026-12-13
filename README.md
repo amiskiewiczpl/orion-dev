@@ -32,7 +32,23 @@ uv run --env-file .env python orion_site/manage.py runserver
 
 Otwórz `http://127.0.0.1:8000/`, panel redakcyjny `http://127.0.0.1:8000/admin/` i kontrolę gotowości `http://127.0.0.1:8000/healthz/`. Administratora tworzy się wyłącznie interaktywnie; projekt nie zawiera domyślnego konta ani hasła.
 
-Domyślna baza SQLite ułatwia uruchomienie demo bez dodatkowej usługi. Seed `seed_demo` jest idempotentny i tworzy wyłącznie przykładową stronę startową Oriona.
+Domyślna baza SQLite ułatwia uruchomienie demo bez dodatkowej usługi. Seed `seed_demo` jest idempotentny i tworzy stronę startową, przykładową sekcję siatkówki oraz lokalne wpisy mediów.
+
+Podstrona demonstracyjna siatkówki: `http://127.0.0.1:8000/sport/siatkowka/`. Źródła i status wykorzystanych materiałów graficznych opisuje [rejestr zasobów](docs/orion/assets.md).
+
+## Podgląd do udostępnienia
+
+GitHub Pages nie uruchamia Django ani panelu Wagtail. Katalog `site-preview/` zawiera statyczny eksport opublikowanych stron i potrzebnych zasobów, który można otworzyć pod adresem:
+
+`https://amiskiewiczpl.github.io/orion-dev/site-preview/`
+
+Podgląd jest tylko do odczytu: nie zawiera CMS-a, bazy danych, zapisów ani płatności. Po opublikowaniu zmian w lokalnym CMS-ie odśwież eksport:
+
+```powershell
+uv run --env-file .env python orion_site/manage.py export_static_preview
+```
+
+Przy pustej bazie najpierw wykonaj migracje i `seed_demo`. Następnie wypchnij zmiany wraz z katalogiem `site-preview/` na gałąź publikowaną przez GitHub Pages.
 
 ## PostgreSQL lokalnie (opcjonalnie)
 

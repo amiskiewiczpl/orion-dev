@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}Sport | Orion Poznań{% endblock %}
+
+{% block content %}
+    <section class="section-hero section-hero--index">
+        <div class="page-shell section-hero__inner section-hero__inner--index">
+            <div class="section-hero__copy">
+                <a class="breadcrumb" href="/"><span aria-hidden="true">←</span> Strona główna</a>
+                <p class="eyebrow eyebrow--light">RUCH, KTÓRY ŁĄCZY</p>
+                <div class="rainbow-rule" aria-hidden="true"></div>
+                <h1>{{ page.title }}</h1>
+                <p class="section-hero__intro">{{ page.intro }}</p>
+            </div>
+            <div class="index-visual" aria-hidden="true">
+                <span>SPORT</span>
+                <strong>ORION</strong>
+                <span>POZNAŃ</span>
+            </div>
+        </div>
+    </section>
+    <section class="section-block section-block--sports">
+        <div class="page-shell">
+            <div class="sport-grid">
+                {% for sport in page.get_children.live.specific %}
+                    <a class="sport-card" href="{% pageurl sport %}">
+                        <div class="sport-card__image">
+                            {% if sport.photo %}
+                                {% image sport.photo fill-720x520 format-webp webpquality-84 as sport_card_image %}
+                                <img src="{{ sport_card_image.url }}" width="{{ sport_card_image.width }}" height="{{ sport_card_image.height }}" alt="{{ sport.photo_alt }}" loading="lazy">
+                            {% endif %}
+                            <span class="sport-card__arrow" aria-hidden="true">↗</span>
+                        </div>
+                        <div class="sport-card__body">
+                            <p class="card-eyebrow">SEKCJA KLUBU</p>
+                            <h2>{{ sport.title }}</h2>
+                            <p>{{ sport.intro }}</p>
+                            <span class="sport-card__link">Poznaj sekcję <span aria-hidden="true">→</span></span>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}
