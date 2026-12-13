@@ -1,0 +1,22 @@
+[project]
+name = "orion-poznan"
+version = "0.1.0"
+description = "Strona klubu sportowego Orion Poznań i jej system redakcyjny"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "Django>=5.2,<5.3",
+    "psycopg[binary]>=3.2,<4",
+    "wagtail>=7.4,<7.5",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.11,<1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

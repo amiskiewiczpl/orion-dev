@@ -1,0 +1,61 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: #172033;
+    background: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    color: #172033;
+    z-index: 1;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+.site-header,
+.site-footer,
+main {
+    width: min(100% - 2rem, 72rem);
+    margin-inline: auto;
+}
+
+.site-header {
+    padding-block: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.site-header a {
+    color: inherit;
+}
+
+main {
+    min-height: 60vh;
+    padding-block: 4rem;
+}
+
+.site-footer {
+    padding-block: 1.5rem;
+    border-top: 1px solid #d5d9e0;
+}
+
+a:focus-visible {
+    outline: 3px solid #172033;
+    outline-offset: 3px;
+}

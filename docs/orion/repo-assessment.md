@@ -1,0 +1,130 @@
+# Orion Poznań 2.0 — ocena repozytorium i plan
+
+Data przeglądu: 2026-12-13
+Zakres: prompt `00-start.md`, instrukcje `AGENTS.md` i komplet dokumentacji produktu w pakiecie Orion.
+Cel: przygotowanie D00; bez zmian w aplikacji, WordPressie, DNS ani środowisku produkcyjnym.
+
+Ustalenia w głównej części dokumentu opisują stan repozytorium podczas audytu D00, przed rozpoczęciem implementacji D01.
+
+## Podsumowanie
+
+Repozytorium nie zawiera jeszcze aplikacji. To świeży, niezatwierdzony szkielet Git z dokumentacją wdrożeniową i jednym plikiem logo. Nie ma kodu, manifestu zależności, konfiguracji, README projektu, testów ani komend uruchomieniowych. Nie ma więc istniejącej architektury ani kompatybilności, którą należałoby zachować.
+
+**Decyzja architektoniczna:** dla pustego repozytorium przyjąć na D01 proponowany w dokumentacji stos Python 3.13, Django 5.2 LTS, Wagtail 7.4 LTS, PostgreSQL i renderowanie po stronie serwera. To odpowiednie dopasowanie do wymogu rzeczywistego CMS-a, edycji przez wolontariuszy i braku potrzeby budowania osobnego SPA/API. Przed utworzeniem manifestów należy potwierdzić aktualne poprawki bezpieczeństwa i macierz zgodności tych wydań, a następnie przypiąć konkretne wersje i wygenerować lock. To rekomendacja na podstawie dokumentacji projektu, nie wynik instalacji ani testu kompatybilności w tym repozytorium.
+
+## Ustalenia z repozytorium
+
+- Aktywna gałąź: `main`; nie ma żadnego commita ani śledzonych plików.
+- `origin` wskazuje `https://github.com/amiskiewiczpl/orion-dev.git`, ale lokalny status pokazuje `origin/main [gone]`; nie ustalono dostępnej gałęzi bazowej do pracy ani nie tworzono nowej gałęzi.
+- Nieśledzone i zachowane bez zmian:
+  - `orion-codex-pack/` — `AGENTS.md`, `START-HERE.md`, dziewięć plików `docs/orion/` i prompty `00–07`.
+  - `Orion logo.jpeg` w katalogu głównym.
+- Żądana dokumentacja była w `orion-codex-pack/docs/orion/`, a nie w `docs/orion/` katalogu głównym. Ten raport utworzono w docelowej ścieżce `docs/orion/repo-assessment.md`, nie przenosząc ani nie nadpisując zawartości pakietu.
+- Nie znaleziono aplikacji ani plików `README`, `pyproject.toml`, `requirements*.txt`, `package.json`, konfiguracji CI, testów, migracji czy wdrożenia. Repo nie ma zatem zadeklarowanych zależności ani istniejących komend build/test/lint.
+- Dostępne narzędzia obejmują `git` i `uv`; launcher `py` nie jest dostępny. `python.exe` wskazuje na alias WindowsApps, więc nie potwierdzono działającej instalacji CPythona ani wersji interpretera.
+- Logo JPEG jest nieśledzone. W podglądzie białe elementy znaku mają bardzo niski kontrast na białym tle. Nie zmieniano pliku ani nie uznawano go za zatwierdzony wariant produkcyjny. Przed użyciem potrzebne są oryginalne, zatwierdzone warianty i potwierdzenie praw/zgody; wariant biały powinien być prezentowany na odpowiednim tle.
+
+## Wymagania i granice zakresu
+
+Dokumentacja określa demo D0 jako publiczną, responsywną stronę PL/EN z prawdziwym CMS-em i panelem administracyjnym. Zakres treści obejmuje sekcje sportowe, wspólny grafik, aktualności, osiągnięcia i drużyny, klub/dołączenie, partnerów oraz strony turniejów w uczciwym stanie informacyjnym.
+
+Demo nie może przyjmować zgłoszeń, zbierać danych zawodników/członków, przetwarzać płatności, wysyłać prawdziwych maili ani ujawniać prywatnych danych. Szkice i podglądy pozostają niedostępne publicznie; uprawnienia muszą być sprawdzane po stronie serwera i obejmować zakres sekcji/treści. Nie wolno publikować niezweryfikowanych terminów, kosztów, danych kontaktowych, partnerów ani osiągnięć jako aktualnych faktów.
+
+Wymagany kierunek wizualny to sportowa redakcja, fotografie i treści zatwierdzone przez klub, zachowanie oficjalnego logo, niebiesko-białej identyfikacji i oszczędnych tęczowych akcentów. Kolory należy zmierzyć z zatwierdzonych materiałów i przetestować pod kątem kontrastu; nie deklarować palety na podstawie samego podglądu JPEG. Cel dostępności: WCAG 2.2 AA.
+
+## Proponowana architektura D0
+
+- **Aplikacja:** Django z Wagtail jako podstawowym CMS-em i panelem redakcyjnym; strony renderowane po stronie serwera. JavaScript ograniczyć do potrzeb interakcji. Nie wprowadzać SPA, mikroserwisów ani publicznego API bez uzasadnionej potrzeby.
+- **Dane:** PostgreSQL także w lokalnym i testowym przepływie, aby testy odpowiadały docelowemu zachowaniu bazy. Wszystkie terminy świadome strefy czasowej; prezentacja czasu w `Europe/Warsaw`.
+- **Moduły domenowe:** `core` (konfiguracja strony, nawigacja, SEO), `sports` (sekcje, zespoły i jeden źródłowy grafik), `news`, `achievements`, `events` (na D0 tylko publiczne strony/szkice, bez rejestracji), `accounts` (role i zakresy uprawnień). Model członków, zawodników, zgłoszeń i płatności pozostaje poza D0.
+- **Redakcja:** wersjonowane/draftowe treści; tylko opublikowane rekordy mogą zasilać publiczne widoki, wyszukiwarkę i mapę strony. Wspólne fakty strukturalne, np. termin treningu, nie mogą być ręcznie dublowane między stronami.
+- **Uprawnienia:** grupy i jawne przypisania zakresu do sekcji/treści; domyślna odmowa. Testować listy, szczegóły, edycję, POST i podgląd szkicu, a nie tylko ukrycie elementu menu.
+- **Zasoby:** publiczne zatwierdzone media oddzielić od przyszłych plików prywatnych; walidować typ/rozmiar uploadu. Nie pobierać masowo mediów z WordPressa.
+- **Konfiguracja i CI:** sekrety wyłącznie przez środowisko, `.env.example` bez wartości poufnych, idempotentne fikcyjne dane demo, tworzenie administratora poleceniem interaktywnym, migracje i testy w CI. Nie dodawać usług, hostingu ani integracji produkcyjnych na tym etapie.
+
+### Proponowany układ plików
+
+```text
+manage.py
+config/                 # settings, urls, ASGI/WSGI
+apps/
+  core/
+  sports/
+  news/
+  achievements/
+  events/
+  accounts/
+templates/
+static/                 # CSS, JS, lokalne zatwierdzone zasoby
+media/                  # lokalnie; ignorowane w Git
+tests/                  # testy integracyjne i przekrojowe
+requirements/           # przypięte zależności bazowe i developerskie
+.env.example
+```
+
+Nazwy aplikacji i rozdzielenie katalogów należy ostatecznie dopasować do generatora Wagtail w D01; nie warto tworzyć pustych modułów dla późniejszych funkcji.
+
+## Zależności i lokalne uruchamianie
+
+**Zależności obecne:** brak.
+**Zależności proponowane:** przypięte wersje Django 5.2 LTS i Wagtail 7.4 LTS, sterownik PostgreSQL zgodny z wybraną konfiguracją, oraz minimalne narzędzia testowe/lintujące wybrane w D01. Nie dodawać frameworka JS, narzędzi analitycznych, wysyłki maili ani integracji płatniczych na potrzeby demo.
+
+Po przygotowaniu aplikacji w D01, przewidywany lokalny przepływ Windows PowerShell:
+
+```powershell
+uv venv --python 3.13 .venv
+.\.venv\Scripts\Activate.ps1
+uv pip install --requirement requirements\dev.txt
+Copy-Item .env.example .env
+python manage.py migrate
+python manage.py seed_demo
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Wymaga to uprzedniego utworzenia plików D01, działającego CPythona 3.13, lokalnego PostgreSQL i przygotowania lokalnego `.env`; komend seed oraz plików zależności jeszcze nie ma, więc powyższe to kontrakt do wdrożenia, a nie komendy wykonane w tym audycie. Po utworzeniu projektu wymagane komendy walidacyjne powinny obejmować co najmniej `python manage.py check`, kontrolę brakujących migracji, testy aplikacji i lint przypięty w manifeście. Nie uruchamiano instalacji ani usług.
+
+## Plan realizacji i bramki akceptacyjne
+
+| Etap | Zakres i kryterium przejścia |
+|---|---|
+| **D00 — ocena** | Ten raport: stan repo, decyzja stosu, układ, ryzyka, zależności i kolejne etapy. Nie zmienia aplikacji ani środowiska produkcyjnego. |
+| **D01 — fundament** | Powtarzalny lokalny start aplikacji i PostgreSQL, logowanie do admina bez domyślnych haseł, migracje, sprawdzenie health, idempotentny seed wyłącznie z danymi fikcyjnymi, testy oraz instrukcja startu. |
+| **D02 — kierunek wizualny** | Zatwierdzone tokeny marki, nagłówek/stopka, strona główna i jedna strona sekcji na desktopie i telefonie; zaakceptowane materiały albo jawne placeholdery. Przegląd przy 390 i 1440 px przed rozszerzeniem stylu. |
+| **D03 — strony publiczne** | Działające strony sportów i wspólnego grafiku, aktualności, sukcesów/drużyn, klub/dołączenie, partnerzy, kontakt oraz placeholder turniejów; kluczowe ścieżki PL/EN bez mylącego fallbacku. |
+| **D04 — CMS/admin** | CRUD i publikacja treści, dashboard z rzeczywistymi licznikami, role i uprawnienia zakresowe, szkice wydarzeń; publikacja zmienia widok publiczny, a formularze zapisów pozostają wyłączone. |
+| **D05 — QA demo** | Testy end-to-end, prywatność szkiców, odmowa dostępu poza zakresem, sprawdzenie linków, responsywności 390/768/1440, klawiatury, kontrastu i dostępności; raport rzeczywistych komend i ograniczeń. |
+| **D06 — niezależny przegląd i akceptacja** | Usunięcie istotnych usterek, notatki wydania, prywatne demo lub lokalny walkthrough i formalna akceptacja D0. Produkcja i rejestracje nie wynikają automatycznie z tej zgody. |
+
+Warunki blokujące odbiór D0 obejmują krytyczne problemy bezpieczeństwa lub funkcjonalności, wyciek szkiców/prywatnych danych, działające publiczne zapisy albo brak powtarzalnego uruchomienia. Cele użytkowe to m.in. odnalezienie pierwszego treningu w teście w mniej niż 60 sekund i publikacja aktualności przez osobę nietechniczną w mniej niż 5 minut.
+
+## Założenia, ryzyka i blokery
+
+1. **Położenie pakietu:** wymagane instrukcje są obecnie w `orion-codex-pack/`, a nie w katalogu głównym. Nie przenoszono ich, by zachować istniejące nieśledzone pliki. Przed D01 trzeba zdecydować, czy i jak scalić pakiet do standardowych ścieżek repozytorium; nie kopiować automatycznie nad istniejącymi plikami.
+2. **Brak bazy Git:** nie ma commitów ani lokalnie dostępnej gałęzi bazowej, mimo skonfigurowanego `origin`. Nie tworzono gałęzi ani nie zmieniano zdalnego repozytorium. Ustal i przygotuj bazowy commit/gałąź przed właściwą implementacją zgodnie z polityką projektu.
+3. **Środowisko:** nie potwierdzono działającego Pythona 3.13 ani PostgreSQL. Launcher `py` jest nieobecny, a alias `python` wskazuje na WindowsApps. Nie instalowano runtime'u ani bazy.
+4. **Marka i media:** potrzebne zatwierdzone warianty logo, dokładne tokeny kolorów, prawa do fotografii i zgoda zarządu. Dostarczony JPEG ma niski kontrast przy podglądzie na białym tle.
+5. **Treść i właściciele:** trzeba zweryfikować aktualne nazwy sekcji, harmonogramy, koszty, kontakty funkcyjne, partnerów, sukcesy/źródła i dostępność wersji angielskich. Potrzebni są właściciel akceptacji produktu, redaktorzy i osoba technicznie odpowiedzialna.
+6. **Hostowanie:** hosting, umowy z procesorami, staging i strategia wdrożenia nie są wybrane. Nie można zakładać, że obecny hosting WordPress obsłuży Python/PostgreSQL.
+7. **Brak produkcyjnej zgody:** dokumentacja nie daje zgody na zmianę WordPressa, DNS, publikację publicznego stagingu ani zbieranie danych. Te obszary pozostają poza tym planem.
+
+## Wykonane sprawdzenia
+
+- Przeczytano `orion-codex-pack/AGENTS.md`, `prompts/00-start.md`, `START-HERE.md` oraz wszystkie pliki `orion-codex-pack/docs/orion/00–08`.
+- Sprawdzono drzewo plików, status Git, konfigurację `origin`, dostępne gałęzie i log. Brak commitów potwierdzono komunikatem Git; nie ma testów/builda do uruchomienia.
+- Sprawdzono dostępność poleceń Python: `py` nie znaleziono; `python.exe` rozwiązuje się do aliasu WindowsApps. Nie wykonano testów, builda, linta, instalacji zależności ani migracji — w repo nie ma aplikacji.
+- W ramach D00 nie dokonano żadnych zmian w kodzie, logo, pakiecie dokumentacji, WordPressie, DNS ani produkcji. Jedynym utworzonym wtedy plikiem był ten raport.
+
+## Rekomendowany następny krok
+
+Zgodnie ze stanem D00 następnym krokiem było `prompts/01-foundation.md`. Zrealizowano je na gałęzi `feat/orion-foundation`; aktualny stan prac po D01 opisuje poniższy aneks.
+
+## Aneks — wynik D01
+
+- Utworzono fundament Wagtail/Django w `orion_site/`; użyto Python 3.13.12, Django 5.2.20 i Wagtail 7.4.5. Zgodność rodzin wersji potwierdzają [uwagi wydania Django 5.2](https://docs.djangoproject.com/en/5.2/releases/5.2/) i [tabela zgodności Wagtail 7.4](https://docs.wagtail.org/en/v7.4/releases/upgrading.html#compatible-django-python-versions); rozstrzygnięte dokładne wersje zapisano w `uv.lock`.
+- Dodano lokalne SQLite, opcjonalny Compose/PostgreSQL, przykład konfiguracji bez sekretów, logowanie redakcyjne Wagtail, stronę startową CMS, healthcheck bazy i idempotentne fikcyjne seedowanie dostępne tylko przy `DJANGO_DEBUG=true`.
+- Publiczny serwis jest tylko do odczytu, odpowiedzi otrzymują `X-Robots-Tag: noindex, nofollow`, a poczta jest wyłączona. Nie dodano formularzy, zapisów, płatności ani danych zawodników.
+- Kontrole zakończone powodzeniem: `uv sync --locked`, `manage.py check`, `makemigrations --check --dry-run`, 8 testów aplikacji i `ruff check .`; seed uruchomiono dwukrotnie. Smoke test HTTP potwierdził stronę i healthcheck `200`, przekierowanie niezalogowanego panelu do logowania `302` oraz odmowę publicznego `POST` `405`.
+- `docker compose config --quiet` przechodzi, ale nie wykonano migracji/testów na PostgreSQL, ponieważ Docker Desktop daemon nie działa. Nie utworzono konta administratora, nie uruchomiono usług produkcyjnych ani nie zmieniono WordPressa/DNS.
+
+**Rekomendowany następny krok:** D02 — kierunek wizualny. Najpierw zatwierdzić warianty logo, materiały i kolory, a następnie przygotować stronę główną i jedną stronę sekcji do przeglądu na telefonie i desktopie. Nie kontynuować dalej niż bramka wizualna bez akceptacji kierunku.
