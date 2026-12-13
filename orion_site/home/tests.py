@@ -27,6 +27,16 @@ class DemoFoundationTests(TestCase):
         self.assertContains(response, "<h1>Sport, kt\u00f3ry nas \u0142\u0105czy.</h1>", html=True)
         self.assertNotContains(response, "Gramy razem.")
         self.assertNotContains(response, "Jesteśmy Orion.")
+        self.assertContains(
+            response,
+            '<span class="schedule-band__marker-count">04</span>',
+            html=True,
+        )
+        self.assertNotContains(
+            response,
+            '<span class="schedule-band__marker-count">O</span>',
+            html=True,
+        )
         self.assertNotContains(response, "płatno")
         self.assertContains(
             response,
@@ -140,7 +150,7 @@ class StaticPreviewTests(TestCase):
                 home_html,
             )
             self.assertIn(
-                'href="/orion-dev/site-preview/static/css/orion_site.css?v=20261213.1"',
+                'href="/orion-dev/site-preview/static/css/orion_site.css?v=20261213.2"',
                 home_html,
             )
             self.assertNotIn('href="/#sekcje"', home_html)
