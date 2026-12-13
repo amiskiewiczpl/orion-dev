@@ -136,6 +136,10 @@ class StaticPreviewTests(TestCase):
                 'href="/orion-dev/site-preview/#sekcje"',
                 home_html,
             )
+            self.assertIn(
+                'href="/orion-dev/site-preview/static/css/orion_site.css?v=20261213"',
+                home_html,
+            )
             self.assertNotIn('href="/#sekcje"', home_html)
             self.assertIn("format-webp.webp", home_html)
             self.assertIn("noindex, nofollow", home_html)
