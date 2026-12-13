@@ -11,7 +11,7 @@
             <meta name="description" content="{{ page.search_description }}">
         {% endif %}
         <link rel="icon" href="{% static 'home/images/orion-logo.png' %}" type="image/png">
-        <link rel="stylesheet" href="{% static 'css/orion_site.css' %}?v=20261213.2">
+        <link rel="stylesheet" href="{% static 'css/orion_site.css' %}?v=20261213.5">
     </head>
     <body class="{% block body_class %}{% endblock %}">
         <a class="skip-link" href="#main-content">Przejdź do treści</a>
@@ -30,9 +30,9 @@
                     >
                 </a>
                 <nav class="primary-nav primary-nav--desktop" aria-label="Nawigacja główna">
-                    <a href="/#sekcje">Sport</a>
-                    <a href="/#grafik">Grafik</a>
-                    <a href="/#turnieje">Turnieje</a>
+                    <a href="/sport/">Sport</a>
+                    <a href="/aktualnosci/">Aktualności</a>
+                    <a href="/turnieje/">Turnieje</a>
                     <a href="/#klub">Klub</a>
                     <div class="language-switch" aria-label="Język strony">
                         <span aria-current="page" lang="pl">PL</span>
@@ -46,9 +46,9 @@
                         <span class="menu-label">Menu</span>
                     </summary>
                     <nav class="primary-nav primary-nav--mobile" aria-label="Nawigacja główna">
-                        <a href="/#sekcje">Sport</a>
-                        <a href="/#grafik">Grafik</a>
-                        <a href="/#turnieje">Turnieje</a>
+                        <a href="/sport/">Sport</a>
+                        <a href="/aktualnosci/">Aktualności</a>
+                        <a href="/turnieje/">Turnieje</a>
                         <a href="/#klub">Klub</a>
                         <div class="language-switch" aria-label="Język strony">
                             <span aria-current="page" lang="pl">PL</span>
@@ -68,9 +68,11 @@
                     <img src="{% static 'home/images/orion-logo.png' %}" alt="" width="126" height="100">
                 </a>
                 <p>Sport, który nas łączy.<br><span>Orion Poznań · wersja demonstracyjna</span></p>
-                <a href="https://orionpoznan.pl/kontakt/" target="_blank" rel="noopener noreferrer">
-                    Kontakt <span aria-hidden="true">↗</span>
-                </a>
+                <div class="site-footer__links">
+                    <a href="mailto:klub@orionsport.pl">Napisz do klubu</a>
+                    <a href="https://www.facebook.com/orionpoznanpl" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.instagram.com/orion.poznan" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+                </div>
             </div>
             <div class="site-footer__rule" aria-hidden="true"></div>
         </footer>

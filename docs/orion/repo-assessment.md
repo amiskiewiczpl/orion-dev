@@ -148,4 +148,12 @@ Zgodnie ze stanem D00 następnym krokiem było `prompts/01-foundation.md`. Zreal
 - Rejestr zasobów w `docs/orion/assets.md` opisuje źródła i alty. Użytkownik potwierdził zgodę na publiczne pokazanie zdjęć w demo; nie weryfikowano odrębnych licencji ani zgód osób na zdjęciach, przed szerszym wykorzystaniem produkcyjnym trzeba potwierdzić ich zakres.
 - Udostępniany podgląd pozostaje statyczny i bez CMS-a. Nie zmieniano WordPressa, DNS ani produkcji.
 
-**Rekomendowany następny krok:** zebrać minimum treści z [content-checklist.md](./content-checklist.md), a następnie rozbudować strony czterech sekcji w D03. Zapisy pozostają poza tym etapem; płatności nie będą wdrażane.
+## Aneks — rozpoczęcie D03
+
+- Właściciel przekazał podstawowe godziny, poziomy i sposób pierwszej wizyty dla czterech sekcji. Dni i miejsca części treningów uzupełniono z publicznej, dotychczasowej strony klubu; przed użyciem produkcyjnym należy potwierdzić ich aktualność. Wspólne wskazówki sprzętowe są ogólne i nie obiecują wypożyczenia.
+- Dodano edytowalne w Wagtail podstrony squasha, siatkówki, badmintona i tenisa oraz lokalne zdjęcia z publicznych materiałów klubu.
+- Dodano archiwum aktualności z czterema skróconymi, datowanymi relacjami z 2025–2026 i odnośnikami do źródeł, archiwum sukcesów z historią Dragon Balls Kraków Cup 2024 oraz stronę turniejów bez aktywnych zapisów. Profile zawodników pozostają na później; płatności nie będą wdrażane.
+- W stopce dodano publiczny e-mail oraz oficjalne profile Facebook i Instagram. Wagtail umożliwia redakcję i publikację stron; rozbudowa panelu, dashboardu i ról redakcyjnych pozostaje w D04.
+- Testy `home` (12), `manage.py check`, kontrola migracji, Ruff i `git diff --check` przechodzą. Eksport statyczny generuje 14 stron i 12 zasobów.
+
+**Następny krok:** właściciel powinien sprawdzić godziny i miejsca zaciągnięte z publicznych stron oraz treści D03 w podglądzie. Potem można uzupełniać kolejne materiały przez Wagtail; zapisy turniejowe pozostają poza D03.

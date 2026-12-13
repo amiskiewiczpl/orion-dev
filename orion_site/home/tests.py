@@ -11,7 +11,13 @@ from django.db import DatabaseError
 from django.test import TestCase, override_settings
 from orion_site.settings import base
 
-from .models import HomePage, SportSectionPage, SportsIndexPage
+from .models import (
+    AchievementPage,
+    HomePage,
+    NewsArticlePage,
+    SportSectionPage,
+    SportsIndexPage,
+)
 
 
 @override_settings(DEBUG=True)
@@ -40,7 +46,7 @@ class DemoFoundationTests(TestCase):
         self.assertNotContains(response, "płatno")
         self.assertContains(
             response,
-            "Informacje o turniejach i zapisach pojawią się tutaj",
+            "Zapisy nie są jeszcze prowadzone przez tę stronę.",
         )
         self.assertContains(
             response,
@@ -49,17 +55,57 @@ class DemoFoundationTests(TestCase):
         )
         self.assertContains(response, "format-webp.webp")
         self.assertContains(response, "Dwa srebra na Dragon Balls Krak\u00f3w Cup")
+        self.assertContains(response, "Trzy turnieje w pół roku! Tak działa Orion")
+        self.assertContains(response, 'href="https://www.facebook.com/orionpoznanpl"')
+        self.assertContains(response, 'href="https://www.instagram.com/orion.poznan"')
         self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
 
-    def test_volleyball_page_is_published_and_marks_schedule_pending(self):
+    def test_volleyball_page_shows_club_schedule_and_first_visit_details(self):
         response = self.client.get("/sport/siatkowka/")
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "<h1>Siatkówka</h1>", html=True)
         self.assertContains(response, "format-webp.webp")
-        self.assertContains(response, "Do potwierdzenia")
-        self.assertContains(response, "Aktualne dni, godziny i miejsce treningów czekają")
-        self.assertNotContains(response, "section-hero__caption")
+        self.assertContains(response, "Poniedziałki i środy, start o 20:45")
+        self.assertContains(response, "os. Kopernika")
+        self.assertContains(response, "można po dołączeniu")
+        self.assertContains(response, "czyste obuwie halowe")
+
+    def test_all_four_sport_pages_are_published_with_schedule_details(self):
+        schedules = {
+            "squash": "Wtorki, 19:00–21:00",
+            "siatkowka": "Poniedziałki i środy, start o 20:45",
+            "badminton": "Czwartki, 20:00–22:00",
+            "tenis": "Piątki, 19:30–21:30",
+        }
+
+        for slug, schedule in schedules.items():
+            with self.subTest(sport=slug):
+                response = self.client.get(f"/sport/{slug}/")
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, schedule)
+                self.assertContains(response, "Co zabrać?")
+
+    def test_news_achievements_and_tournament_pages_are_public(self):
+        news = self.client.get("/aktualnosci/")
+        archived_news = self.client.get("/aktualnosci/goat-cup-2026-zapowiedz/")
+        achievements = self.client.get("/sukcesy/")
+        achievement = self.client.get(
+            "/sukcesy/dwa-srebra-dragon-balls-krakow-cup/"
+        )
+        tournaments = self.client.get("/turnieje/")
+
+        self.assertEqual(news.status_code, 200)
+        self.assertContains(news, "Trzy turnieje w pół roku! Tak działa Orion")
+        self.assertEqual(archived_news.status_code, 200)
+        self.assertContains(archived_news, "Nie prowadzimy zapisów do tej edycji")
+        self.assertEqual(achievements.status_code, 200)
+        self.assertContains(achievements, "Dwa srebra na Dragon Balls Kraków Cup")
+        self.assertEqual(achievement.status_code, 200)
+        self.assertContains(achievement, "House of Orion")
+        self.assertEqual(tournaments.status_code, 200)
+        self.assertContains(tournaments, "Ta wersja demo nie prowadzi zapisów")
+        self.assertNotContains(tournaments, "<form")
 
     def test_admin_requires_authentication(self):
         response = self.client.get("/admin/")
@@ -111,6 +157,9 @@ class DemoFoundationTests(TestCase):
             SportSectionPage.objects.filter(slug="siatkowka", live=True).count(),
             1,
         )
+        self.assertEqual(SportSectionPage.objects.live().count(), 4)
+        self.assertEqual(NewsArticlePage.objects.live().count(), 4)
+        self.assertEqual(AchievementPage.objects.live().count(), 1)
 
     @override_settings(DEBUG=False)
     def test_demo_seed_is_disabled_outside_debug(self):
@@ -144,20 +193,32 @@ class StaticPreviewTests(TestCase):
             volleyball_html = (
                 preview / "sport" / "siatkowka" / "index.html"
             ).read_text(encoding="utf-8")
+            news_html = (preview / "aktualnosci" / "index.html").read_text(
+                encoding="utf-8"
+            )
+            achievements_html = (preview / "sukcesy" / "index.html").read_text(
+                encoding="utf-8"
+            )
+            tournaments_html = (preview / "turnieje" / "index.html").read_text(
+                encoding="utf-8"
+            )
 
             self.assertIn(
-                'href="/orion-dev/site-preview/#sekcje"',
+                'href="/orion-dev/site-preview/static/css/orion_site.css?v=20261213.5"',
                 home_html,
             )
+            self.assertIn('href="/orion-dev/site-preview/sport/"', home_html)
             self.assertIn(
-                'href="/orion-dev/site-preview/static/css/orion_site.css?v=20261213.2"',
+                'href="/orion-dev/site-preview/aktualnosci/"',
                 home_html,
             )
-            self.assertNotIn('href="/#sekcje"', home_html)
             self.assertIn("format-webp.webp", home_html)
             self.assertIn("noindex, nofollow", home_html)
             self.assertIn("Sport", sport_html)
             self.assertIn("Siatkówka", volleyball_html)
+            self.assertIn("Trzy turnieje w pół roku", news_html)
+            self.assertIn("Dwa srebra na Dragon Balls", achievements_html)
+            self.assertIn("nie prowadzi zapisów", tournaments_html)
             self.assertTrue(
                 (preview / "static" / "css" / "orion_site.css").is_file()
             )

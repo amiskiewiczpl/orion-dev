@@ -2,9 +2,21 @@
 
 Nie trzeba przygotowywać gotowych tekstów reklamowych. Wystarczą krótkie odpowiedzi lub punkty — redakcję i dopasowanie do strony mogę zrobić po swojej stronie. Nie wysyłaj danych uczestników ani innych prywatnych danych.
 
-## Potrzebne do uzupełnienia stron czterech sekcji
+## Zebrane informacje (13.12.2026)
 
-Sekcje potwierdzone na teraz: **squash, siatkówka, badminton, tenis**.
+- **Squash:** wszystkie poziomy; wtorek 19:00–21:00.
+- **Siatkówka:** poniedziałek i środa, start o 20:45; gra w kółku bez przypisanych pozycji, a na zaawansowanym poziomie także gra na pozycjach.
+- **Badminton:** 20:00–22:00; osoby grające i początkujące.
+- **Tenis:** 19:30–21:30; grupy średniozaawansowane i zaawansowane.
+- Dni i miejsca badmintona, squasha, tenisa oraz miejsce siatkówki uzupełniono z [publicznych stron sekcji](https://orionpoznan.pl/); przed publikacją produkcyjną należy potwierdzić, czy nadal są aktualne.
+- Na trening zapisuje się po dołączeniu do klubu. Opisy pierwszej wizyty i sprzętu mają być ogólne, bez kosztów i bez obietnicy wypożyczenia sprzętu.
+- Kontakt: `klub@orionsport.pl`; [Facebook](https://www.facebook.com/orionpoznanpl), [Instagram](https://www.instagram.com/orion.poznan), [jak dołączyć](https://orionpoznan.pl/grajznami/).
+- Zostaje sukces Dragon Balls Kraków Cup z 2024 roku. Do aktualności demo dodajemy skrócone, datowane wpisy z 2026 i 2025 roku, podlinkowane do oryginalnych relacji.
+- Nowe aktualności i turnieje klub będzie mógł później publikować z CMS-a. Zapisy turniejowe pozostają poza obecną wersją, płatności są wykluczone. Profile zawodników odkładamy na później.
+
+## Do późniejszego uzupełnienia
+
+Sekcje potwierdzone na teraz: **squash, siatkówka, badminton, tenis**. Poniższe informacje są potrzebne, jeśli klub zechce je później doprecyzować lub rozbudować.
 
 Dla każdej sekcji proszę o:
 
@@ -29,7 +41,7 @@ Squash / Siatkówka / Badminton / Tenis
 
 Jeśli dana informacja nie jest jeszcze potwierdzona, napisz to wprost — pokażemy neutralny status zamiast zgadywać.
 
-## Wspólne informacje do potwierdzenia
+## Wspólne informacje do ewentualnego potwierdzenia
 
 - Czy obecny opis klubu „Klub sportowy LGBT+ z Poznania” jest właściwy do publikacji.
 - Jak dołączyć do klubu: aktualna procedura i właściwy link kontaktowy.

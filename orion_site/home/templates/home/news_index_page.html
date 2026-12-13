@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block title %}{{ page.title }} | Orion Poznań{% endblock %}
+
+{% block content %}
+    <section class="section-hero section-hero--index">
+        <div class="page-shell section-hero__inner section-hero__inner--index">
+            <div class="section-hero__copy">
+                <a class="breadcrumb" href="/"><span aria-hidden="true">←</span> Strona główna</a>
+                <p class="eyebrow eyebrow--light">ŻYCIE KLUBU</p>
+                <div class="rainbow-rule" aria-hidden="true"></div>
+                <h1>{{ page.title }}</h1>
+                <p class="section-hero__intro">{{ page.intro }}</p>
+            </div>
+            <div class="index-visual" aria-hidden="true">
+                <span>ORION</span>
+                <strong>NEWS</strong>
+                <span>POZNAŃ</span>
+            </div>
+        </div>
+    </section>
+    <section class="section-block news-archive">
+        <div class="page-shell">
+            <div class="news-grid">
+                {% for article in articles %}
+                    <a class="news-card" href="{% pageurl article %}">
+                        <time datetime="{{ article.published_on|date:'Y-m-d' }}">{{ article.published_on|date:"d.m.Y" }}</time>
+                        <h2>{{ article.title }}</h2>
+                        <p>{{ article.intro }}</p>
+                        <span class="news-card__link">Czytaj więcej <span aria-hidden="true">→</span></span>
+                    </a>
+                {% empty %}
+                    <p class="empty-state">Nowe aktualności pojawią się tutaj po publikacji przez klub.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

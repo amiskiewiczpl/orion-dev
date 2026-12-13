@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block title %}{{ page.title }} | Sukcesy | Orion Poznań{% endblock %}
+
+{% block content %}
+    <article>
+        <header class="section-hero section-hero--index">
+            <div class="page-shell editorial-hero">
+                <a class="breadcrumb" href="{% pageurl page.get_parent %}"><span aria-hidden="true">←</span> Wszystkie sukcesy</a>
+                <p class="eyebrow eyebrow--light">SPORTOWE SUKCESY</p>
+                <time class="editorial-date" datetime="{{ page.published_on|date:'Y-m-d' }}">{{ page.published_on|date:"d.m.Y" }}</time>
+                <h1>{{ page.title }}</h1>
+                <p class="section-hero__intro">{{ page.intro }}</p>
+            </div>
+        </header>
+        <section class="section-block editorial-body">
+            <div class="page-shell">
+                <div class="rich-copy">{{ page.body|richtext }}</div>
+                {% if page.source_url %}
+                    <p class="editorial-source">
+                        Źródło i pełna relacja:
+                        <a href="{{ page.source_url }}" target="_blank" rel="noopener noreferrer">orionpoznan.pl <span aria-hidden="true">↗</span></a>
+                    </p>
+                {% endif %}
+            </div>
+        </section>
+    </article>
+{% endblock %}

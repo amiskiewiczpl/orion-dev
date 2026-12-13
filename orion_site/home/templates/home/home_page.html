@@ -111,15 +111,12 @@
                 <p class="eyebrow eyebrow--light">WSPÓLNY RYTM</p>
                 <h2>Dobry trening.<br><span>Dobra ekipa.</span></h2>
                 <p>
-                    {% if featured_sport %}
-                        {{ featured_sport.schedule_note }}
-                    {% else %}
-                        Aktualny grafik opublikujemy po potwierdzeniu szczegółów przez klub.
-                    {% endif %}
+                    Każda sekcja ma własny grafik, miejsce i poziom zajęć.
+                    Wybierz sport, żeby poznać szczegóły.
                 </p>
             </div>
-            <a class="button button--outline-light" href="{% if featured_sport %}{% pageurl featured_sport %}#grafik-sekcji{% else %}#sekcje{% endif %}">
-                Sprawdź sekcję <span aria-hidden="true">↗</span>
+            <a class="button button--outline-light" href="{% if sports_index %}{% pageurl sports_index %}{% else %}#sekcje{% endif %}">
+                Sprawdź sekcje <span aria-hidden="true">↗</span>
             </a>
         </div>
     </section>
@@ -135,13 +132,48 @@
                 <div class="achievement__copy">
                     <p class="eyebrow eyebrow--blue">SPORTOWE SUKCESY</p>
                     <h2 id="achievement-title">{{ page.achievement_title }}</h2>
-                    {% if page.achievement_source %}
+                    {% if featured_achievement %}
+                        <a class="text-link" href="{% pageurl featured_achievement %}">
+                            Poznaj historię <span aria-hidden="true">↗</span>
+                        </a>
+                    {% elif page.achievement_source %}
                         <a class="text-link" href="{{ page.achievement_source }}" target="_blank" rel="noopener noreferrer">
                             Przeczytaj historię <span aria-hidden="true">↗</span>
                         </a>
                     {% endif %}
+                    {% if achievements_index %}
+                        <a class="text-link" href="{% pageurl achievements_index %}">
+                            Wszystkie sukcesy <span aria-hidden="true">→</span>
+                        </a>
+                    {% endif %}
                 </div>
                 <p class="achievement__note">Każdy wynik to wspólna praca i ludzie, którzy stoją za drużyną.</p>
+            </div>
+        </section>
+    {% endif %}
+
+    {% if latest_news %}
+        <section class="section-block news-preview" id="aktualnosci">
+            <div class="page-shell">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow eyebrow--blue">ŻYCIE KLUBU</p>
+                        <h2>Aktualności <span>Oriona.</span></h2>
+                    </div>
+                    <a class="text-link" href="{% pageurl news_index %}">
+                        Wszystkie aktualności <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+                <div class="news-grid">
+                    {% for article in latest_news %}
+                        <a class="news-card" href="{% pageurl article %}">
+                            <time datetime="{{ article.published_on|date:'Y-m-d' }}">{{ article.published_on|date:"d.m.Y" }}</time>
+                            <h3>{{ article.title }}</h3>
+                            <p>{{ article.intro }}</p>
+                            <span class="news-card__link">Czytaj więcej <span aria-hidden="true">→</span></span>
+                        </a>
+                    {% endfor %}
+                </div>
             </div>
         </section>
     {% endif %}
@@ -151,7 +183,12 @@
             <div class="event-panel__content">
                 <p class="eyebrow eyebrow--light">SPORTOWE EMOCJE</p>
                 <h2>Spotkajmy się<br>przy <span>grze.</span></h2>
-                <p>Informacje o turniejach i zapisach pojawią się tutaj po potwierdzeniu terminów.</p>
+                <p>Sprawdź informacje o turniejach. Zapisy nie są jeszcze prowadzone przez tę stronę.</p>
+                {% if tournaments_index %}
+                    <a class="button button--outline-light" href="{% pageurl tournaments_index %}">
+                        Zobacz turnieje <span aria-hidden="true">↗</span>
+                    </a>
+                {% endif %}
             </div>
             <div class="event-panel__stamp" aria-hidden="true">
                 <span>ORION</span>
