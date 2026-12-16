@@ -34,6 +34,8 @@ Otwórz `http://127.0.0.1:8000/`, panel redakcyjny `http://127.0.0.1:8000/admin/
 
 Domyślna baza SQLite ułatwia uruchomienie demo bez dodatkowej usługi. Seed `seed_demo` jest idempotentny i tworzy stronę startową, przykładową sekcję siatkówki oraz lokalne wpisy mediów.
 
+Panel tworzy też grupy redakcyjne, ale nie konta użytkowników. Instrukcja przypisywania ról i pracy z treściami znajduje się w [przewodniku panelu](docs/orion/admin-guide.md).
+
 Podstrona demonstracyjna siatkówki: `http://127.0.0.1:8000/sport/siatkowka/`. Źródła i status wykorzystanych materiałów graficznych opisuje [rejestr zasobów](docs/orion/assets.md).
 
 ## Podgląd do udostępnienia
@@ -73,3 +75,9 @@ uv run ruff check .
 ```
 
 W GitHub Actions te kontrole działają na SQLite i Pythonie 3.13. Weryfikacja PostgreSQL wymaga uruchomionego Docker Desktop.
+
+Wyniki kontroli responsywności, dostępności, ścieżek CMS i znane ograniczenia D05: [raport QA demo](docs/orion/demo-qa.md).
+
+Przebieg prezentacji demo, podsumowanie poprawek D06 i niezatwierdzone notatki wydania: [demo-review.md](docs/orion/demo-review.md).
+
+Planowanie zapisów turniejowych D1 (bez płatności): [backlog](docs/orion/d1-events-backlog.md) i [proponowana decyzja architektoniczna](docs/orion/adr-003-event-registration.md).

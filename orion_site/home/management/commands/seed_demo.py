@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, time
 
 from django.conf import settings
 from django.core.files import File
@@ -9,13 +9,19 @@ from wagtail.models import Page, Site
 from home.models import (
     AchievementPage,
     AchievementsIndexPage,
+    ContentIndexPage,
     HomePage,
     NewsArticlePage,
     NewsIndexPage,
+    PartnersIndexPage,
+    ScheduleIndexPage,
     SportSectionPage,
     SportsIndexPage,
+    TeamsIndexPage,
     TournamentsIndexPage,
+    WeeklySession,
 )
+from home.permissions import ensure_demo_roles
 
 
 def get_or_create_child(model, parent, title, slug, **defaults):
@@ -141,10 +147,6 @@ class Command(BaseCommand):
                     "Różne poziomy zaawansowania; od gry w kółku "
                     "po zaawansowane ustawienia."
                 ),
-                "schedule_note": (
-                    "Poniedziałki i środy, start o 20:45 · sala "
-                    "gimnastyczna na os. Kopernika w Poznaniu."
-                ),
                 "first_visit_note": (
                     "Najpierw dołącz do klubu; zapisać się na zajęcia "
                     "można po dołączeniu. Przed treningiem warto poznać "
@@ -173,10 +175,6 @@ class Command(BaseCommand):
                     "Trzech zawodników z rakietami na korcie do squasha."
                 ),
                 "level_note": "Dla wszystkich poziomów zaawansowania.",
-                "schedule_note": (
-                    "Wtorki, 19:00–21:00 · Fabryka Formy, Korty Arena, "
-                    "ul. Reymonta 35 w Poznaniu."
-                ),
                 "first_visit_note": (
                     "Najpierw dołącz do klubu; zapisać się na zajęcia "
                     "można po dołączeniu. Przed treningiem warto poznać "
@@ -205,10 +203,6 @@ class Command(BaseCommand):
                 "level_note": (
                     "Dla osób grających i rozpoczynających przygodę "
                     "z badmintonem."
-                ),
-                "schedule_note": (
-                    "Czwartki, 20:00–22:00 · Fabryka Formy, Korty Arena, "
-                    "ul. Reymonta 35 w Poznaniu."
                 ),
                 "first_visit_note": (
                     "Najpierw dołącz do klubu; zapisać się na zajęcia "
@@ -241,10 +235,6 @@ class Command(BaseCommand):
                 "level_note": (
                     "Grupy średniozaawansowane i zaawansowane."
                 ),
-                "schedule_note": (
-                    "Piątki, 19:30–21:30 · Park Tenisowy Olimpia, "
-                    "ul. Warmińska 1 w Poznaniu."
-                ),
                 "first_visit_note": (
                     "Najpierw dołącz do klubu; zapisać się na zajęcia "
                     "można po dołączeniu. Przed treningiem warto poznać "
@@ -258,6 +248,50 @@ class Command(BaseCommand):
             },
         ]
 
+        weekly_sessions_by_slug = {
+            "siatkowka": [
+                {
+                    "weekday": WeeklySession.Weekday.MONDAY,
+                    "starts_at": time(20, 45),
+                    "ends_at": None,
+                    "venue": "Sala na os. Kopernika",
+                },
+                {
+                    "weekday": WeeklySession.Weekday.WEDNESDAY,
+                    "starts_at": time(20, 45),
+                    "ends_at": None,
+                    "venue": "Sala na os. Kopernika",
+                },
+            ],
+            "squash": [
+                {
+                    "weekday": WeeklySession.Weekday.TUESDAY,
+                    "starts_at": time(19, 0),
+                    "ends_at": time(21, 0),
+                    "venue": "Fabryka Formy, Korty Arena",
+                    "address": "ul. Reymonta 35, Poznań",
+                },
+            ],
+            "badminton": [
+                {
+                    "weekday": WeeklySession.Weekday.THURSDAY,
+                    "starts_at": time(20, 0),
+                    "ends_at": time(22, 0),
+                    "venue": "Fabryka Formy, Korty Arena",
+                    "address": "ul. Reymonta 35, Poznań",
+                },
+            ],
+            "tenis": [
+                {
+                    "weekday": WeeklySession.Weekday.FRIDAY,
+                    "starts_at": time(19, 30),
+                    "ends_at": time(21, 30),
+                    "venue": "Park Tenisowy Olimpia",
+                    "address": "ul. Warmińska 1, Poznań",
+                },
+            ],
+        }
+        sport_pages = {}
         for sport_data in sports:
             sport_page = get_or_create_child(
                 SportSectionPage,
@@ -269,6 +303,24 @@ class Command(BaseCommand):
                 if field != "slug":
                     setattr(sport_page, field, value)
             publish(sport_page)
+            sport_pages[sport_data["slug"]] = sport_page
+            sessions = weekly_sessions_by_slug[sport_data["slug"]]
+            for position, session_data in enumerate(sessions):
+                WeeklySession.objects.update_or_create(
+                    page=sport_page,
+                    sort_order=position,
+                    defaults={
+                        **session_data,
+                        "address": session_data.get("address", ""),
+                        "is_verified": False,
+                        "is_active": True,
+                        "valid_from": None,
+                        "valid_until": None,
+                    },
+                )
+            WeeklySession.objects.filter(page=sport_page).exclude(
+                sort_order__in=range(len(sessions))
+            ).delete()
 
         news_index = get_or_create_child(
             NewsIndexPage,
@@ -428,6 +480,57 @@ class Command(BaseCommand):
             "potwierdzeniu przez klub."
         )
         publish(tournaments_index)
+
+        schedule_index = get_or_create_child(
+            ScheduleIndexPage,
+            homepage,
+            "Grafik treningów",
+            "grafik",
+        )
+        schedule_index.intro = (
+            "Publicznie pokazujemy wyłącznie terminy potwierdzone przez klub."
+        )
+        publish(schedule_index)
+
+        teams_index = get_or_create_child(
+            TeamsIndexPage,
+            homepage,
+            "Drużyny",
+            "druzyny",
+        )
+        teams_index.intro = ""
+        publish(teams_index)
+
+        partners_index = get_or_create_child(
+            PartnersIndexPage,
+            homepage,
+            "Współpraca",
+            "wspolpraca",
+        )
+        partners_index.intro = ""
+        publish(partners_index)
+
+        content_index = get_or_create_child(
+            ContentIndexPage,
+            homepage,
+            "Dokumenty i informacje",
+            "dokumenty",
+        )
+        content_index.intro = ""
+        publish(content_index)
+
+        ensure_demo_roles(
+            homepage,
+            {
+                "news": news_index,
+                "achievements": achievements_index,
+                "tournaments": tournaments_index,
+                "teams": teams_index,
+                "partners": partners_index,
+                "content": content_index,
+            },
+            sport_pages,
+        )
 
         site = Site.objects.filter(is_default_site=True).first()
         if site is None:

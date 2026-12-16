@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load wagtailcore_tags %}
+{% load wagtailcore_tags wagtailimages_tags %}
 
 {% block title %}{{ page.title }} | Orion Poznań{% endblock %}
 
@@ -26,11 +26,42 @@
                 <div class="news-grid">
                     {% for tournament in tournaments %}
                         <a class="news-card" href="{% pageurl tournament %}">
-                            {% if tournament.event_date %}
-                                <time datetime="{{ tournament.event_date|date:'Y-m-d' }}">{{ tournament.event_date|date:"d.m.Y" }}</time>
+                            {% if tournament.hero_image %}
+                                {% image tournament.hero_image fill-640x360 format-webp webpquality-84 as card_image %}
+                                <figure class="tournament-card__visual">
+                                    <img
+                                        src="{{ card_image.url }}"
+                                        width="{{ card_image.width }}"
+                                        height="{{ card_image.height }}"
+                                        alt=""
+                                        loading="lazy"
+                                        decoding="async"
+                                    >
+                                </figure>
                             {% endif %}
+                            {% if tournament.sport %}
+                                <span class="tournament-card__sport">{{ tournament.get_sport_display }}</span>
+                            {% endif %}
+                            <span class="tournament-card__meta">
+                                {% if tournament.event_date %}
+                                    <time datetime="{{ tournament.event_date|date:'Y-m-d' }}">{{ tournament.event_date|date:"d.m.Y" }}</time>
+                                {% endif %}
+                                {% if tournament.event_end_date and tournament.event_end_date != tournament.event_date %}
+                                    {% if tournament.event_date %}
+                                        <span aria-hidden="true">–</span>
+                                    {% else %}
+                                        <span>Data zakończenia:</span>
+                                    {% endif %}
+                                    <time datetime="{{ tournament.event_end_date|date:'Y-m-d' }}">{{ tournament.event_end_date|date:"d.m.Y" }}</time>
+                                {% endif %}
+                                {% if tournament.location %}
+                                    <span>{{ tournament.location }}</span>
+                                {% endif %}
+                            </span>
                             <h2>{{ tournament.title }}</h2>
-                            <p>{{ tournament.intro }}</p>
+                            {% if tournament.intro %}
+                                <p>{{ tournament.intro }}</p>
+                            {% endif %}
                             <span class="news-card__link">Szczegóły <span aria-hidden="true">→</span></span>
                         </a>
                     {% endfor %}

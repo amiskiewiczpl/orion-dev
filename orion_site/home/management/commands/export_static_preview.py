@@ -10,6 +10,8 @@ from django.core.management.base import BaseCommand, CommandError
 from django.test import Client
 from wagtail.models import Site
 
+from home.models import PartnerPage, TeamPage
+
 
 class PreviewHTMLParser(HTMLParser):
     def __init__(self, base_path):
@@ -145,12 +147,18 @@ class Command(BaseCommand):
         if site is None:
             raise CommandError("Brak domyślnej witryny Wagtail do eksportu.")
 
-        pages = (
+        pages = list(
             site.root_page.get_descendants(inclusive=True)
             .live()
             .public()
             .specific()
         )
+        pages = [
+            page
+            for page in pages
+            if not isinstance(page, (PartnerPage, TeamPage))
+            or page.is_publicly_visible()
+        ]
         if output_dir.exists():
             shutil.rmtree(output_dir)
         output_dir.mkdir(parents=True)

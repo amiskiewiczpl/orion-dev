@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}{{ page.title }} | Orion Poznań{% endblock %}
+
+{% block content %}
+    <section class="section-hero">
+        <div class="page-shell section-hero__inner">
+            <div class="section-hero__copy">
+                <a class="breadcrumb" href="/"><span aria-hidden="true">←</span> Strona główna</a>
+                <p class="eyebrow eyebrow--light">WSPÓŁPRACA</p>
+                <div class="rainbow-rule" aria-hidden="true"></div>
+                <h1>{{ page.title }}</h1>
+                {% if page.intro %}<p class="section-hero__intro">{{ page.intro }}</p>{% endif %}
+            </div>
+        </div>
+    </section>
+    <section class="section-block directory-section">
+        <div class="page-shell directory-grid">
+            {% for partner in partners %}
+                <article class="directory-card">
+                    <p class="eyebrow eyebrow--blue">{{ partner.get_partner_type_display }}</p>
+                    <h2>
+                        {% if partner.website %}
+                            <a href="{{ partner.website }}" rel="noopener noreferrer">{{ partner.title }}</a>
+                        {% else %}
+                            {{ partner.title }}
+                        {% endif %}
+                    </h2>
+                    {% if partner.logo %}
+                        {% image partner.logo width-480 format-webp webpquality-84 as partner_logo %}
+                        <img src="{{ partner_logo.url }}" width="{{ partner_logo.width }}" height="{{ partner_logo.height }}" alt="{{ partner.logo_alt }}">
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p>Informacje o współpracy pojawią się po zatwierdzeniu przez klub.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

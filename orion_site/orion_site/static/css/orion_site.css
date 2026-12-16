@@ -536,6 +536,10 @@ summary:focus-visible {
     letter-spacing: 0.08em;
 }
 
+.editorial-hero .editorial-date {
+    color: #d1def6;
+}
+
 .news-card h2,
 .news-card h3 {
     margin: 1.1rem 0 0.65rem;
@@ -560,6 +564,114 @@ summary:focus-visible {
     color: var(--orion-blue);
     font-size: 0.82rem;
     font-weight: 700;
+}
+
+.tournament-card__visual {
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 1rem;
+    border-radius: 0.85rem;
+    background: var(--orion-navy);
+}
+
+.tournament-card__visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tournament-card__sport {
+    color: var(--orion-blue);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.tournament-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    margin-top: 0.75rem;
+    color: var(--orion-muted);
+    font-size: 0.82rem;
+}
+
+.tournament-card__meta time {
+    color: inherit;
+    font-size: inherit;
+    letter-spacing: normal;
+}
+
+.tournament-facts {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0 0 2rem;
+}
+
+.tournament-facts__item {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.35fr) minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid #e4e9f2;
+    border-radius: 1rem;
+    background: #fff;
+}
+
+.tournament-facts dt {
+    color: var(--orion-ink);
+    font-weight: 700;
+}
+
+.tournament-facts dd {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    color: var(--orion-muted);
+}
+
+.tournament-categories {
+    margin-top: 3rem;
+}
+
+.tournament-categories > h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    letter-spacing: -0.05em;
+}
+
+.tournament-categories__intro {
+    margin: 0 0 1.2rem;
+    color: var(--orion-muted);
+}
+
+.tournament-category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.8rem;
+}
+
+.tournament-category {
+    padding: 1.2rem;
+    border: 1px solid #e4e9f2;
+    border-radius: 1rem;
+    background: #fff;
+}
+
+.tournament-category h3 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.tournament-category ul {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0.9rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--orion-muted);
 }
 
 .editorial-hero {
@@ -1048,7 +1160,10 @@ a.sport-card:hover .sport-card__image img {
 
 .site-footer__links {
     display: flex;
+    max-width: 34rem;
     align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 1.2rem;
 }
 
@@ -1064,6 +1179,58 @@ a.sport-card:hover .sport-card__image img {
     margin-inline: auto;
     border-radius: 99px;
     background: var(--rainbow);
+}
+
+.directory-section {
+    background: #f3f5f8;
+}
+
+.directory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1rem;
+}
+
+.directory-card {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--orion-line);
+    border-radius: 1rem;
+    background: var(--orion-white);
+}
+
+.directory-card h2 {
+    margin: 0.3rem 0 0.7rem;
+    color: var(--orion-navy);
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+
+.directory-card p {
+    color: var(--orion-muted);
+}
+
+.directory-card img {
+    width: 100%;
+    max-height: 12rem;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.schedule-list,
+.schedule-exceptions {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1rem 0;
+    padding-left: 1.25rem;
+}
+
+.schedule-list li,
+.schedule-exceptions li {
+    padding-left: 0.2rem;
+}
+
+.schedule-exceptions li span {
+    display: block;
+    color: var(--orion-muted);
 }
 
 .breadcrumb {
@@ -1103,8 +1270,24 @@ a.sport-card:hover .sport-card__image img {
     padding-block: 1rem;
 }
 
+.tournament-hero__copy {
+    max-width: 38rem;
+}
+
 .section-hero h1 {
     font-size: clamp(3.8rem, 7vw, 6.75rem);
+}
+
+.tournament-hero__copy h1 {
+    max-width: 12ch;
+    margin-block: 1rem;
+    font-size: clamp(2.7rem, 5.2vw, 5rem);
+    letter-spacing: -0.065em;
+    line-height: 1.02;
+}
+
+.tournament-hero__copy .section-hero__intro {
+    margin-bottom: 0;
 }
 
 .section-hero__intro {
@@ -1556,6 +1739,11 @@ a.sport-card:hover .sport-card__image img {
 
     .sport-card__image {
         aspect-ratio: 1.42;
+    }
+
+    .tournament-facts__item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.3rem;
     }
 
     .schedule-band__inner {

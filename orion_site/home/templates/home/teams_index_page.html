@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block title %}{{ page.title }} | Orion Poznań{% endblock %}
+
+{% block content %}
+    <section class="section-hero">
+        <div class="page-shell section-hero__inner">
+            <div class="section-hero__copy">
+                <a class="breadcrumb" href="/"><span aria-hidden="true">←</span> Strona główna</a>
+                <p class="eyebrow eyebrow--light">DRUŻYNY ORIONA</p>
+                <div class="rainbow-rule" aria-hidden="true"></div>
+                <h1>{{ page.title }}</h1>
+                {% if page.intro %}<p class="section-hero__intro">{{ page.intro }}</p>{% endif %}
+            </div>
+        </div>
+    </section>
+    <section class="section-block directory-section">
+        <div class="page-shell directory-grid">
+            {% for team in teams %}
+                <article class="directory-card">
+                    <p class="eyebrow eyebrow--blue">{{ team.season }}</p>
+                    <h2><a href="{% pageurl team %}">{{ team.title }}</a></h2>
+                    {% if team.section %}<p>{{ team.section.title }}</p>{% endif %}
+                    {% if team.intro %}<p>{{ team.intro }}</p>{% endif %}
+                </article>
+            {% empty %}
+                <p>Informacje o drużynach pojawią się po zatwierdzeniu przez klub.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

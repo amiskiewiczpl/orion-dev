@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}{{ page.title }} | Drużyny | Orion Poznań{% endblock %}
+
+{% block content %}
+    <section class="section-hero">
+        <div class="page-shell section-hero__inner">
+            <div class="section-hero__copy">
+                <a class="breadcrumb" href="/druzyny/"><span aria-hidden="true">←</span> Wszystkie drużyny</a>
+                <p class="eyebrow eyebrow--light">{{ page.season }}</p>
+                <div class="rainbow-rule" aria-hidden="true"></div>
+                <h1>{{ page.title }}</h1>
+                {% if page.section %}<p class="section-hero__intro">{{ page.section.title }}</p>{% endif %}
+                {% if page.intro %}<p class="section-hero__intro">{{ page.intro }}</p>{% endif %}
+            </div>
+            {% if page.photo %}
+                {% image page.photo fill-900x1050 format-webp webpquality-84 as team_photo %}
+                <figure class="section-hero__visual">
+                    <img src="{{ team_photo.url }}" width="{{ team_photo.width }}" height="{{ team_photo.height }}" alt="{{ page.photo_alt }}">
+                </figure>
+            {% endif %}
+        </div>
+    </section>
+    {% if page.body %}
+        <section class="section-block">
+            <div class="page-shell rich-copy">{{ page.body|richtext }}</div>
+        </section>
+    {% endif %}
+{% endblock %}

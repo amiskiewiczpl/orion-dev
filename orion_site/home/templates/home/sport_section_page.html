@@ -47,7 +47,47 @@
                     <p class="eyebrow eyebrow--blue">INFORMACJE DLA GRACZY</p>
                 </div>
                 <h2 id="schedule-heading">Grafik sekcji</h2>
-                <p>{{ page.schedule_note }}</p>
+                {% if sessions %}
+                    <ul class="schedule-list">
+                        {% for session in sessions %}
+                            <li>
+                                <strong>{{ session.get_weekday_display }}</strong>
+                                {% if session.starts_at %}
+                                    · {{ session.starts_at|time:"H:i" }}
+                                {% endif %}
+                                {% if session.ends_at %}
+                                    –{{ session.ends_at|time:"H:i" }}
+                                {% endif %}
+                                {% if session.venue %}
+                                    <br>{{ session.venue }}
+                                {% endif %}
+                                {% if session.address %}
+                                    · {{ session.address }}
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>Aktualny dzień, godzina i miejsce treningu czekają na potwierdzenie przez klub.</p>
+                {% endif %}
+                {% if schedule_exceptions %}
+                    <ul class="schedule-exceptions" aria-label="Zmiany w grafiku">
+                        {% for exception in schedule_exceptions %}
+                            <li>
+                                <strong>{{ exception.date|date:"j E Y" }} · {{ exception.get_status_display }}</strong>
+                                <span>{{ exception.session.get_weekday_display }}</span>
+                                {% if exception.starts_at %}
+                                    <span>
+                                        Nowa godzina: {{ exception.starts_at|time:"H:i" }}
+                                        {% if exception.ends_at %}–{{ exception.ends_at|time:"H:i" }}{% endif %}
+                                    </span>
+                                {% endif %}
+                                {% if exception.note %}<span>{{ exception.note }}</span>{% endif %}
+                                {% if exception.venue %}<span>{{ exception.venue }}</span>{% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
                 <div class="section-info__divider"></div>
                 <h3>Pierwszy raz z nami?</h3>
                 <p>{{ page.first_visit_note }}</p>

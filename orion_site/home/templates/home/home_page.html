@@ -111,12 +111,11 @@
                 <p class="eyebrow eyebrow--light">WSPÓLNY RYTM</p>
                 <h2>Dobry trening.<br><span>Dobra ekipa.</span></h2>
                 <p>
-                    Każda sekcja ma własny grafik, miejsce i poziom zajęć.
-                    Wybierz sport, żeby poznać szczegóły.
+                    Sprawdź wspólny grafik i zobacz, które terminy klub potwierdził.
                 </p>
             </div>
-            <a class="button button--outline-light" href="{% if sports_index %}{% pageurl sports_index %}{% else %}#sekcje{% endif %}">
-                Sprawdź sekcje <span aria-hidden="true">↗</span>
+            <a class="button button--outline-light" href="{% if schedule_index %}{% pageurl schedule_index %}{% elif sports_index %}{% pageurl sports_index %}{% else %}#sekcje{% endif %}">
+                Zobacz grafik <span aria-hidden="true">↗</span>
             </a>
         </div>
     </section>

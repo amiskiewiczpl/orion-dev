@@ -1,0 +1,62 @@
+<section class="w-panel w-mb-6" aria-labelledby="orion-dashboard-heading">
+    <div class="w-panel__header">
+        <h2 class="w-panel__title" id="orion-dashboard-heading">Panel redakcyjny Oriona</h2>
+    </div>
+    <div class="w-panel__content">
+        <p class="w-mb-6">
+            Liczniki obejmują wyłącznie treści, do których masz uprawnienia.
+            Szkice są prywatne do czasu publikacji.
+        </p>
+        <dl class="w-grid w-grid-cols-2 sm:w-grid-cols-3 lg:w-grid-cols-6 w-gap-4 w-mb-6">
+            <div>
+                <dt class="w-label-3">Opublikowane aktualności</dt>
+                <dd class="w-h2 w-m-0">{{ published_news_count }}</dd>
+            </div>
+            <div>
+                <dt class="w-label-3">Szkice i zmiany</dt>
+                <dd class="w-h2 w-m-0">{{ pending_content_count }}</dd>
+            </div>
+            <div>
+                <dt class="w-label-3">Aktywne sekcje</dt>
+                <dd class="w-h2 w-m-0">{{ active_sport_count }}</dd>
+            </div>
+            <div>
+                <dt class="w-label-3">Potwierdzone treningi w tym tygodniu</dt>
+                <dd class="w-h2 w-m-0">{{ upcoming_session_count }}</dd>
+            </div>
+            <div>
+                <dt class="w-label-3">Opublikowane drużyny</dt>
+                <dd class="w-h2 w-m-0">{{ team_count }}</dd>
+            </div>
+            <div>
+                <dt class="w-label-3">Zatwierdzeni partnerzy</dt>
+                <dd class="w-h2 w-m-0">{{ partner_count }}</dd>
+            </div>
+        </dl>
+
+        {% if shortcuts %}
+            <nav aria-label="Skróty redakcyjne" class="w-flex w-flex-wrap w-gap-2 w-mb-6">
+                {% for shortcut in shortcuts %}
+                    <a class="button button-small button-secondary" href="{{ shortcut.url }}">{{ shortcut.label }}</a>
+                {% endfor %}
+            </nav>
+        {% endif %}
+
+        {% if schedule_links %}
+            <div class="w-mb-6">
+                <h3 class="w-label-2">Zmień grafik sekcji</h3>
+                <ul class="w-flex w-flex-wrap w-gap-4">
+                    {% for link in schedule_links %}
+                        <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <p class="w-m-0">
+            Szkice turniejów:
+            <strong>{{ draft_event_count }}</strong>.
+            Zapisy, dane uczestników, członkostwa i płatności są wyłączone w demo.
+        </p>
+    </div>
+</section>

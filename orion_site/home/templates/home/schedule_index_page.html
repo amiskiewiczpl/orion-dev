@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block title %}{{ page.title }} | Orion Poznań{% endblock %}
+
+{% block content %}
+    <section class="section-hero">
+        <div class="page-shell section-hero__inner">
+            <div class="section-hero__copy">
+                <a class="breadcrumb" href="/"><span aria-hidden="true">←</span> Strona główna</a>
+                <p class="eyebrow eyebrow--light">INFORMACJE DLA GRACZY</p>
+                <div class="rainbow-rule" aria-hidden="true"></div>
+                <h1>{{ page.title }}</h1>
+                {% if page.intro %}<p class="section-hero__intro">{{ page.intro }}</p>{% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block directory-section">
+        <div class="page-shell directory-grid">
+            {% for entry in sport_schedules %}
+                <article class="directory-card">
+                    <p class="eyebrow eyebrow--blue">SEKCJA ORIONA</p>
+                    <h2><a href="{% pageurl entry.sport %}">{{ entry.sport.title }}</a></h2>
+                    {% if entry.sessions %}
+                        <ul class="schedule-list">
+                            {% for session in entry.sessions %}
+                                <li>
+                                    <strong>{{ session.get_weekday_display }}</strong>
+                                    {% if session.starts_at %} · {{ session.starts_at|time:"H:i" }}{% endif %}
+                                    {% if session.ends_at %}–{{ session.ends_at|time:"H:i" }}{% endif %}
+                                    {% if session.venue %}<br>{{ session.venue }}{% endif %}
+                                    {% if session.address %} · {{ session.address }}{% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>Aktualny dzień, godzina i miejsce treningu czekają na potwierdzenie przez klub.</p>
+                    {% endif %}
+                    {% if entry.exceptions %}
+                        <ul class="schedule-exceptions" aria-label="Zmiany w grafiku">
+                            {% for exception in entry.exceptions %}
+                                <li>
+                                    <strong>{{ exception.date|date:"j E Y" }} · {{ exception.get_status_display }}</strong>
+                                    <span>{{ exception.session.get_weekday_display }}</span>
+                                    {% if exception.starts_at %}
+                                        <span>
+                                            Nowa godzina: {{ exception.starts_at|time:"H:i" }}
+                                            {% if exception.ends_at %}–{{ exception.ends_at|time:"H:i" }}{% endif %}
+                                        </span>
+                                    {% endif %}
+                                    {% if exception.note %}<span>{{ exception.note }}</span>{% endif %}
+                                    {% if exception.venue %}<span>{{ exception.venue }}</span>{% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p>Grafik nie zawiera jeszcze opublikowanych sekcji.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

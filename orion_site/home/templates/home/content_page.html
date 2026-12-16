@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block title %}{{ page.title }} | Orion Poznań{% endblock %}
+
+{% block content %}
+    <section class="section-hero">
+        <div class="page-shell section-hero__inner">
+            <div class="section-hero__copy">
+                <a class="breadcrumb" href="/dokumenty/"><span aria-hidden="true">←</span> Dokumenty i informacje</a>
+                <p class="eyebrow eyebrow--light">INFORMACJE KLUBOWE</p>
+                <div class="rainbow-rule" aria-hidden="true"></div>
+                <h1>{{ page.title }}</h1>
+                {% if page.intro %}<p class="section-hero__intro">{{ page.intro }}</p>{% endif %}
+            </div>
+        </div>
+    </section>
+    {% if page.body %}
+        <section class="section-block">
+            <div class="page-shell rich-copy">{{ page.body|richtext }}</div>
+        </section>
+    {% endif %}
+{% endblock %}

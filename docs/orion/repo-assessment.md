@@ -157,3 +157,27 @@ Zgodnie ze stanem D00 następnym krokiem było `prompts/01-foundation.md`. Zreal
 - Testy `home` (12), `manage.py check`, kontrola migracji, Ruff i `git diff --check` przechodzą. Eksport statyczny generuje 14 stron i 12 zasobów.
 
 **Następny krok:** właściciel powinien sprawdzić godziny i miejsca zaciągnięte z publicznych stron oraz treści D03 w podglądzie. Potem można uzupełniać kolejne materiały przez Wagtail; zapisy turniejowe pozostają poza D03.
+
+## Aneks — wynik D04
+
+- Rozbudowano Wagtail o wspólny grafik z terminami tygodniowymi i wyjątkami; rekordy są publiczne dopiero po potwierdzeniu przez klub. Niepotwierdzone godziny i miejsca pozostają ukryte.
+- Dodano indeksy i typy treści do aktualności, sukcesów, drużyn, partnerów i stron informacyjnych. Drużyny i partnerzy mają dodatkową bramkę zatwierdzenia; niezatwierdzone strony nie są serwowane ani uwzględniane w eksporcie statycznym.
+- Panel redakcyjny pokazuje liczniki zakresowe i skróty zależne od uprawnień. Utworzono grupy treści, publikacji, szkiców turniejów oraz oddzielnych koordynatorów czterech sekcji. Seed tworzy grupy idempotentnie, ale nie tworzy kont ani haseł.
+- Redaktor treści może edytować treści w przypisanych indeksach bez publikacji; redaktor turniejów może tworzyć wyłącznie szkice; koordynator ma prawa do własnej sekcji. Wagtail egzekwuje zakres na zapytaniach i akcjach; testy obejmują bezpośrednie GET i POST poza zakresem. Szkic turnieju jest niedostępny publicznie.
+- Dodano instrukcję obsługi i weryfikacji ról w [admin-guide.md](./admin-guide.md). Demo nadal nie obsługuje zgłoszeń, danych uczestników, członkostw, płatności ani poczty.
+- Walidacja lokalna: `manage.py check`, `makemigrations --check --dry-run`, `manage.py test home` (**22 testy**), `ruff check .` i `git diff --check` zakończyły się powodzeniem. Testy obejmują zapis szkicu sukcesu przez redaktora i jego publikację przez publikującego, publikowanie aktualności, ukrywanie niepotwierdzonego grafiku, ograniczenia koordynatora i prywatność szkicu turnieju. Wygenerowano lokalny eksport statyczny: 18 stron i 12 zasobów. Nie przeprowadzono jeszcze ręcznego przeglądu interfejsu admina przez właściciela.
+
+**Następny krok:** właściciel powinien przejrzeć dashboard Wagtail, formularze edycji grafiku oraz tworzenie szkicu turnieju na lokalnym demo. Po akceptacji można przejść do D05 — QA demo. Nie commitowano ani nie wypychano zmian w ramach D04.
+
+## Aneks — wynik D05
+
+- D05 walidacji lokalnej, smoke testów przeglądarkowych i ról zakończony. Szczegóły PASS/NOT RUN, ryzyka, reprodukcje i ograniczenia są w [demo-qa.md](./demo-qa.md).
+- Właściciel zaakceptował demo wyłącznie po polsku; angielski odkładamy na później. Oryginalny wymóg PL/EN dla demo został jawnie zmieniony.
+- Niezależny przegląd D06 wykrył dwa problemy P2: publiczny dostęp do mediów niezatwierdzonych drużyn oraz brak nowych godzin wyjątków grafiku w widokach. Oba poprawiono lokalnie; szczegóły i ponowna walidacja są w [demo-review.md](./demo-review.md) i [demo-qa.md](./demo-qa.md).
+- Po poprawkach D06 oczekuje na niezależny ponowny odbiór. PostgreSQL nie był dostępny, a `check --deploy` zgłasza brak HSTS; te punkty pozostają do rozwiązania przed stagingiem. Nie ma wdrożenia, tagu ani zmian WordPressa/DNS.
+
+## Aneks — planowanie D1
+
+- Właściciel zaakceptował kontynuowanie po demo i wskazał, że płatności nigdy nie będą obsługiwane przez system; dopuszcza wyłącznie konfigurowalną informację o opłacie rozliczanej poza aplikacją.
+- Backlog wymagań i otwartych decyzji: [d1-events-backlog.md](./d1-events-backlog.md). Proponowana architektura: [adr-003-event-registration.md](./adr-003-event-registration.md).
+- Dodano nieaktywny konfigurator w CMS i migrację; formularzy ani kolekcji zgłoszeń nie ma. Właściciel doprecyzował termin V. TPP na 28–29 maja 2027; przed przyjmowaniem zgłoszeń pozostają do potwierdzenia miejsce, zasady kategorii/limitów, kolejka i rezygnacje oraz bramka prawna i hostingowa.
